@@ -1,0 +1,221 @@
+/* =========================================================
+   RP Portfolio — Design Tokens
+   Dark, spaced-out, minimal. Purple accent on near-black.
+   ========================================================= */
+
+/* ---- Web fonts (Google Fonts CDN) ---- */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ----- Color: surface ----- */
+  --bg:          #060309;
+  --bg-elev-1:   #0B0714;
+  --bg-elev-2:   #120A1E;
+  --bg-radial:   radial-gradient(circle at 70% 30%, rgba(124, 58, 237, 0.18) 0%, transparent 55%);
+
+  /* ----- Color: foreground ----- */
+  --fg-1:        #FFFFFF;
+  --fg-2:        #B7B0C4;
+  --fg-3:        #7A7388;
+  --fg-4:        #4A4458;
+
+  /* ----- Color: brand purple ----- */
+  --purple-50:   #F3EEFF;
+  --purple-100:  #E4D7FF;
+  --purple-200:  #C9AEFF;
+  --purple-300:  #A879FF;
+  --purple-400:  #8B5CF6;
+  --purple-500:  #7C3AED;
+  --purple-600:  #6D28D9;
+  --purple-700:  #5B21B6;
+  --purple-glow: 0 0 40px rgba(124, 58, 237, 0.45);
+
+  /* ----- Color: semantic ----- */
+  --accent:      var(--purple-500);
+  --accent-bright: var(--purple-300);
+  --link:        var(--purple-400);
+  --success:     #4ADE80;
+  --warning:     #FBBF24;
+  --danger:      #F87171;
+
+  /* ----- Color: lines & borders ----- */
+  --border-1:    rgba(255, 255, 255, 0.06);
+  --border-2:    rgba(255, 255, 255, 0.10);
+  --border-accent: rgba(168, 121, 255, 0.30);
+  --divider:     rgba(255, 255, 255, 0.05);
+
+  /* ----- Typography ----- */
+  --font-sans:   'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:   'Geist Mono', 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --font-display: var(--font-sans);
+
+  --text-xs:     12px;
+  --text-sm:     14px;
+  --text-base:   15px;
+  --text-md:     16px;
+  --text-lg:     18px;
+  --text-xl:     20px;
+  --text-2xl:    24px;
+  --text-3xl:    32px;
+  --text-4xl:    44px;
+  --text-5xl:    56px;
+  --text-6xl:    72px;
+
+  --leading-tight:   1.05;
+  --leading-snug:    1.2;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.7;
+
+  --tracking-tight:   -0.03em;
+  --tracking-snug:    -0.015em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.08em;
+  --tracking-eyebrow: 0.18em;
+
+  --weight-light:    300;
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* ----- Spacing scale (8pt) ----- */
+  --space-0:   0;
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   24px;
+  --space-6:   32px;
+  --space-7:   48px;
+  --space-8:   64px;
+  --space-9:   96px;
+  --space-10:  128px;
+  --space-11:  160px;
+
+  /* ----- Radii ----- */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  22px;
+  --radius-pill: 999px;
+
+  /* ----- Shadows / Glows ----- */
+  --shadow-sm:    0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-md:    0 6px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg:    0 20px 50px rgba(0, 0, 0, 0.55);
+  --shadow-card:  0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 32px rgba(0, 0, 0, 0.35);
+  --glow-purple-sm: 0 0 24px rgba(124, 58, 237, 0.35);
+  --glow-purple-md: 0 0 48px rgba(124, 58, 237, 0.50);
+  --glow-purple-lg: 0 8px 60px rgba(124, 58, 237, 0.45);
+
+  /* ----- Motion ----- */
+  --ease-out-soft:  cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:    cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast:       180ms;
+  --dur-base:       320ms;
+  --dur-slow:       560ms;
+
+  /* ----- Layout ----- */
+  --container:     1120px;
+  --container-narrow: 880px;
+  --content-pad:   max(24px, 5vw);
+}
+
+/* =========================================================
+   Semantic element styles
+   ========================================================= */
+
+body {
+  background: var(--bg);
+  color: var(--fg-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  font-weight: var(--weight-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.eyebrow,
+.t-eyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--purple-400);
+  line-height: 1;
+}
+
+.t-display {
+  font-family: var(--font-display);
+  font-size: var(--text-6xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  color: var(--fg-1);
+}
+
+.t-display em,
+.t-display .hl {
+  color: var(--purple-300);
+  font-style: normal;
+}
+
+h1, .t-h1 {
+  font-size: var(--text-5xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  color: var(--fg-1);
+}
+h2, .t-h2 {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  line-height: var(--leading-snug);
+  color: var(--fg-1);
+}
+h3, .t-h3 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  line-height: var(--leading-snug);
+  color: var(--fg-1);
+}
+h4, .t-h4 {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  color: var(--fg-1);
+}
+
+p, .t-body {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.t-body-sm {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--fg-2);
+}
+
+.t-meta {
+  font-size: var(--text-sm);
+  color: var(--fg-3);
+  letter-spacing: 0.01em;
+}
+
+code, .t-code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--purple-200);
+}
+
+a, .t-link {
+  color: var(--purple-400);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out-soft);
+}
+a:hover, .t-link:hover { color: var(--purple-300); }

@@ -1,0 +1,255 @@
+/* RP — additions on top of the design system kit:
+   · light theme variable overrides
+   · nav theme toggle button
+   · experience seg-control + chart
+*/
+
+/* ============================================================
+   LIGHT THEME — flip surfaces & text, keep purple
+   ============================================================ */
+html[data-theme="light"] {
+  --bg:          #FAF7FF;
+  --bg-elev-1:   #FFFFFF;
+  --bg-elev-2:   #F1ECFB;
+  --bg-radial:   radial-gradient(circle at 70% 30%, rgba(124, 58, 237, 0.12) 0%, transparent 55%);
+
+  --fg-1:        #0F0A1F;
+  --fg-2:        #3C3550;
+  --fg-3:        #6C6480;
+  --fg-4:        #A39CB4;
+
+  --accent-bright: var(--purple-600);
+
+  --border-1:    rgba(15, 10, 31, 0.08);
+  --border-2:    rgba(15, 10, 31, 0.12);
+  --border-accent: rgba(124, 58, 237, 0.35);
+  --divider:     rgba(15, 10, 31, 0.06);
+
+  --shadow-sm:   0 1px 2px rgba(15, 10, 31, 0.08);
+  --shadow-md:   0 6px 24px rgba(15, 10, 31, 0.10);
+  --shadow-lg:   0 20px 50px rgba(15, 10, 31, 0.14);
+  --shadow-card: 0 1px 0 rgba(255,255,255,0.6) inset, 0 6px 24px rgba(15, 10, 31, 0.06);
+}
+
+html[data-theme="light"] .rp-display .hl,
+html[data-theme="light"] .section-head h2 .hl,
+html[data-theme="light"] .rp-contact__title .hl {
+  color: var(--purple-600);
+}
+
+html[data-theme="light"] .rp-hero__art::before {
+  background: radial-gradient(circle at 60% 50%, rgba(124,58,237,0.10), transparent 60%);
+}
+
+html[data-theme="light"] .rp-tool {
+  box-shadow: var(--shadow-card);
+}
+html[data-theme="light"] .rp-tool:hover {
+  box-shadow: 0 10px 32px rgba(15,10,31,0.10), 0 0 28px rgba(124, 58, 237, 0.20);
+}
+
+html[data-theme="light"] .rp-cursor-ring { mix-blend-mode: multiply; }
+html[data-theme="light"] .rp-cursor-ring.hover { mix-blend-mode: normal; }
+
+/* Smooth theme transition */
+html { transition: background-color 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+body, .rp-tool, .rp-field, .rp-detail__icon, .btn, .rp-themebtn, .rp-seg, .rp-seg__opt {
+  transition:
+    background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    color            320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color     320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   NAV — theme button + end-cluster layout
+   ============================================================ */
+.rp-nav__end {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: end;
+}
+.rp-themebtn {
+  width: 38px; height: 38px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--border-2);
+  color: var(--fg-2);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+.rp-themebtn:hover {
+  color: var(--fg-1);
+  border-color: var(--border-accent);
+  background: rgba(124, 58, 237, 0.08);
+}
+.rp-themebtn:active { transform: scale(0.94); }
+.rp-themebtn svg {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms;
+}
+.rp-themebtn:hover svg { transform: rotate(18deg); }
+
+/* ============================================================
+   EXPERIENCE — section head with seg control + chart styles
+   ============================================================ */
+.rp-exp__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.rp-exp__head .eyebrow { margin-bottom: 0; }
+
+.rp-seg {
+  display: inline-flex;
+  background: var(--bg-elev-1);
+  border: 1px solid var(--border-1);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+}
+.rp-seg__opt {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: 500 13px var(--font-sans);
+  color: var(--fg-3);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rp-seg__opt:hover { color: var(--fg-1); }
+.rp-seg__opt.is-on {
+  background: var(--purple-500);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.35);
+}
+.rp-seg__opt.is-on:hover { color: #fff; }
+
+.rp-exp__body {
+  animation: rp-exp-in 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes rp-exp-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   CHART
+   ============================================================ */
+.rp-chart {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.10), transparent 55%),
+    var(--bg-elev-1);
+  padding: 12px 12px 8px;
+  color: var(--fg-3);
+}
+.rp-chart__svg { display: block; width: 100%; height: auto; }
+
+.rp-chart__dot   { fill: var(--fg-3); opacity: 0.22; }
+.rp-chart__grid  { stroke: var(--divider); stroke-width: 1; stroke-dasharray: 2 4; }
+.rp-chart__axis  { stroke: var(--border-2); stroke-width: 1; }
+
+.rp-chart__ticktext {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--fg-3);
+  letter-spacing: 0.06em;
+}
+.rp-chart__axislabel {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  fill: var(--fg-3);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.rp-chart__area {
+  fill: var(--purple-500);
+  opacity: 0.06;
+}
+.rp-chart__line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 16px rgba(124, 58, 237, 0.35));
+}
+
+.rp-chart__point .rp-chart__halo {
+  fill: var(--purple-500);
+  opacity: 0;
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rp-chart__point:hover .rp-chart__halo { opacity: 0.20; }
+
+.rp-chart__point--role .rp-chart__dotmark {
+  fill: var(--purple-400);
+  stroke: var(--purple-300);
+  stroke-width: 1.5;
+}
+.rp-chart__point--ship .rp-chart__dotmark,
+.rp-chart__point--talk .rp-chart__dotmark {
+  fill: var(--bg-elev-1);
+  stroke: var(--purple-400);
+  stroke-width: 1.8;
+}
+.rp-chart__point:hover .rp-chart__dotmark {
+  fill: var(--purple-300);
+  stroke: var(--purple-200);
+}
+
+.rp-chart__plabel {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--fg-2);
+  pointer-events: none;
+  letter-spacing: -0.005em;
+}
+.rp-chart__point:hover .rp-chart__plabel { fill: var(--fg-1); }
+
+.rp-chart__end {
+  fill: var(--purple-300);
+  filter: drop-shadow(0 0 12px rgba(124, 58, 237, 0.55));
+}
+
+.rp-chart__legend {
+  display: flex;
+  gap: 22px;
+  justify-content: flex-end;
+  padding: 6px 14px 8px;
+  font: 500 12px var(--font-sans);
+  color: var(--fg-3);
+}
+.rp-chart__legend-item {
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.rp-chart__legend-swatch {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.rp-chart__legend-swatch--role { background: var(--purple-400); box-shadow: 0 0 0 1.5px var(--purple-300) inset; }
+.rp-chart__legend-swatch--ship { background: transparent; box-shadow: 0 0 0 1.5px var(--purple-400) inset; }
+.rp-chart__legend-swatch--talk { background: var(--purple-300); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .rp-exp__head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .rp-chart__plabel { font-size: 10px; }
+}

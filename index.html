@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rahul Patwardhan — Lead Data Analyst</title>
+<style>
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+  --bg:          #060309;
+  --bg-elev-1:   #0B0714;
+  --bg-elev-2:   #120A1E;
+  --fg-1:        #FFFFFF;
+  --fg-2:        #B7B0C4;
+  --fg-3:        #7A7388;
+  --fg-4:        #4A4458;
+  --purple-200:  #C9AEFF;
+  --purple-300:  #A879FF;
+  --purple-400:  #8B5CF6;
+  --purple-500:  #7C3AED;
+  --purple-600:  #6D28D9;
+  --accent:      var(--purple-500);
+  --border-1:    rgba(255,255,255,0.06);
+  --border-2:    rgba(255,255,255,0.10);
+  --border-accent: rgba(168,121,255,0.30);
+  --divider:     rgba(255,255,255,0.05);
+  --font-sans:   'Geist','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:   'Geist Mono','JetBrains Mono',ui-monospace,'SF Mono',monospace;
+  --font-display:'Barlow Condensed',var(--font-sans);
+  --radius-lg:   14px;
+  --ease-out:    cubic-bezier(0.22,1,0.36,1);
+}
+
+html[data-theme="light"] {
+  --bg:          #FAF7FF;
+  --bg-elev-1:   #FFFFFF;
+  --bg-elev-2:   #F1ECFB;
+  --fg-1:        #0F0A1F;
+  --fg-2:        #3C3550;
+  --fg-3:        #6C6480;
+  --fg-4:        #A39CB4;
+  --border-1:    rgba(15,10,31,0.08);
+  --border-2:    rgba(15,10,31,0.12);
+  --border-accent: rgba(124,58,237,0.35);
+  --divider:     rgba(15,10,31,0.06);
+}
+
+/* ── Reset ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg-2)}
+@media(pointer:fine){html,body,a,button,input,textarea,[data-cursor]{cursor:none}}
+body{font-family:var(--font-sans);font-size:16px;line-height:1.65;font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-kerning:normal;font-optical-sizing:auto}
+h1,h2,h3,h4{text-wrap:balance}
+p{text-wrap:pretty}
+img,svg{display:block}
+button{font:inherit}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+
+/* ── Layout ── */
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(24px,4vw)}
+.section{padding:96px 0;position:relative}
+.section+.section{border-top:1px solid var(--divider)}
+
+/* ── Eyebrow ── */
+.eyebrow{font-size:0.6875rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--purple-400);margin-bottom:28px;display:block}
+
+/* ── Section head ── */
+.section-head{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:start;margin-bottom:64px}
+.section-head h2{font-size:36px;font-weight:600;letter-spacing:-0.02em;line-height:1.08;color:var(--fg-1)}
+.section-head h2 .hl{color:var(--purple-300)}
+.section-head .body{font-size:1rem;line-height:1.75;color:var(--fg-2);max-width:520px}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 14px var(--font-sans);border:none;cursor:pointer;border-radius:10px;padding:13px 22px;white-space:nowrap;transition:all 280ms var(--ease-out)}
+.btn svg{width:16px;height:16px;transition:transform 280ms var(--ease-out)}
+.btn-primary{background:var(--purple-500);color:#fff;box-shadow:0 0 24px rgba(124,58,237,.35)}
+.btn-primary:hover{background:var(--purple-600);box-shadow:0 0 40px rgba(124,58,237,.55);transform:translateY(-1px)}
+.btn-primary:hover svg{transform:translateX(4px)}
+.btn-primary:active{transform:translateY(0) scale(.98)}
+.btn-ghost{background:transparent;color:var(--fg-1);padding:13px 6px}
+.btn-ghost svg{color:var(--purple-400)}
+.btn-ghost:hover{color:var(--purple-300)}
+.btn-ghost:hover svg{transform:translateX(5px);color:var(--purple-300)}
+.btn-outline{background:transparent;color:var(--purple-300);border:1px solid var(--border-accent);padding:10px 18px;font-size:13px}
+.btn-outline:hover{background:rgba(124,58,237,.10);color:#fff;border-color:var(--purple-400)}
+
+/* ── Nav ── */
+.rp-nav{max-width:1120px;margin:0 auto;padding:28px max(24px,4vw);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.rp-nav__brand{display:inline-flex}
+.rp-nav__links{display:flex;gap:44px;justify-content:center}
+.rp-nav__link{position:relative;font-size:14px;color:var(--fg-2);padding:6px 0;transition:color 220ms var(--ease-out)}
+.rp-nav__link:hover{color:var(--fg-1)}
+.rp-nav__link.is-active{color:var(--purple-300)}
+.rp-nav__link.is-active::after{content:'';position:absolute;left:50%;bottom:-6px;width:4px;height:4px;border-radius:50%;background:var(--purple-400);transform:translateX(-50%)}
+.rp-nav__end{display:inline-flex;align-items:center;gap:10px;justify-self:end}
+.rp-themebtn{width:38px;height:38px;border-radius:999px;background:transparent;border:1px solid var(--border-2);color:var(--fg-2);display:grid;place-items:center;cursor:pointer;transition:all 240ms var(--ease-out)}
+.rp-themebtn:hover{color:var(--fg-1);border-color:var(--border-accent);background:rgba(124,58,237,.08)}
+.rp-themebtn:active{transform:scale(.94)}
+.rp-themebtn:hover svg{transform:rotate(18deg)}
+.rp-themebtn svg{transition:transform 320ms var(--ease-out)}
+
+/* ── Hero: two full-page sections ── */
+/* Page 1 — avatar + name, centred in the viewport */
+.rp-hero-pg1 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 max(24px,4vw);
+  position: relative;
+  z-index: 1;
+}
+/* Page 2 — tagline + lede + CTA, centred vertically */
+.rp-hero-pg2 {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 max(24px,4vw);
+  position: relative;
+  z-index: 1;
+}
+.rp-hero-pg2__inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+/* Animated scroll hint at the base of page 1 */
+.rp-scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-4);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  animation: scroll-bounce 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes scroll-bounce {
+  0%,100% { opacity:.45; transform: translateX(-50%) translateY(0); }
+  50%      { opacity:.9;  transform: translateX(-50%) translateY(8px); }
+}
+.rp-display{font-family:var(--font-display);font-size:clamp(48px,6.5vw,82px);font-weight:900;letter-spacing:-0.005em;line-height:1.0;color:var(--fg-1);margin:20px 0 28px;text-wrap:balance}
+.rp-display .hl{color:var(--purple-300)}
+html[data-theme="light"] .rp-display .hl{color:var(--purple-600)}
+.rp-hero__lede{font-size:1rem;line-height:1.8;color:var(--fg-2);max-width:42ch;margin-bottom:36px}
+.rp-hero__actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.rp-hero__art{position:relative;display:grid;place-items:center}
+.rp-hero__art img{width:100%;max-width:480px;height:auto}
+.rp-hero__art::before{content:'';position:absolute;inset:8%;background:radial-gradient(circle at 60% 50%,rgba(124,58,237,.20),transparent 60%);filter:blur(8px);pointer-events:none}
+
+/* ── Timeline ── */
+.rp-timeline{display:flex;flex-direction:column}
+.rp-timeline__row{display:grid;grid-template-columns:160px 24px 1fr 1.5fr;gap:28px;padding:28px 0;position:relative}
+.rp-timeline__row+.rp-timeline__row{border-top:1px solid var(--divider)}
+.rp-timeline__date .when{color:var(--fg-1);font-size:14px;font-weight:500;margin-bottom:4px}
+.rp-timeline__date .dur{color:var(--fg-3);font-size:13px}
+.rp-timeline__axis{position:relative;display:flex;justify-content:center}
+.rp-timeline__axis::before{content:'';position:absolute;top:-28px;bottom:-28px;left:50%;width:1px;background:rgba(168,121,255,.28);transform:translateX(-50%)}
+.rp-timeline__row:first-child .rp-timeline__axis::before{top:12px}
+.rp-timeline__row:last-child .rp-timeline__axis::before{bottom:calc(100% - 24px)}
+.rp-timeline__axis .dot{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--purple-400);margin-top:6px;box-shadow:0 0 0 4px rgba(124,58,237,.10),0 0 16px rgba(124,58,237,.30);position:relative;z-index:1}
+.rp-timeline__who .role{font-size:18px;font-weight:600;color:var(--fg-1);letter-spacing:-0.01em}
+.rp-timeline__who .org{font-size:14px;color:var(--purple-400);margin-top:4px}
+.rp-timeline__bullets{display:flex;flex-direction:column;gap:8px}
+.rp-timeline__bullets li{font-size:13.5px;color:var(--fg-2);line-height:1.55;padding-left:16px;position:relative}
+.rp-timeline__bullets li::before{content:'';position:absolute;left:4px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--purple-400)}
+
+/* ── Experience head ── */
+.rp-exp__head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:36px}
+.rp-exp__head .eyebrow{margin-bottom:0}
+.rp-seg{display:inline-flex;background:var(--bg-elev-1);border:1px solid var(--border-1);border-radius:999px;padding:4px;gap:2px}
+.rp-seg__opt{appearance:none;background:transparent;border:none;border-radius:999px;padding:8px 16px;font:500 13px var(--font-sans);color:var(--fg-3);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:color 240ms var(--ease-out),background-color 240ms var(--ease-out),box-shadow 240ms var(--ease-out)}
+.rp-seg__opt:hover{color:var(--fg-1)}
+.rp-seg__opt.is-on{background:var(--purple-500);color:#fff;box-shadow:0 0 18px rgba(124,58,237,.35)}
+.rp-exp__body{animation:rp-exp-in 420ms var(--ease-out)}
+@keyframes rp-exp-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Chart ── */
+.rp-chart{position:relative;border:1px solid var(--border-1);border-radius:var(--radius-lg);background:radial-gradient(circle at 85% 20%,rgba(124,58,237,.10),transparent 55%) var(--bg-elev-1);padding:12px 12px 8px;color:var(--fg-3)}
+.rp-chart__svg{display:block;width:100%;height:auto}
+.rp-chart__dot{fill:var(--fg-3);opacity:.22}
+.rp-chart__grid{stroke:var(--divider);stroke-width:1;stroke-dasharray:2 4}
+.rp-chart__axis{stroke:var(--border-2);stroke-width:1}
+.rp-chart__ticktext{font-family:var(--font-mono);font-size:11px;fill:var(--fg-3);letter-spacing:.06em}
+.rp-chart__axislabel{font-family:var(--font-sans);font-size:10px;fill:var(--fg-3);letter-spacing:.15em;text-transform:uppercase}
+.rp-chart__area{fill:var(--purple-500);opacity:.06}
+.rp-chart__line{fill:none;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 16px rgba(124,58,237,.35))}
+.rp-chart__point .rp-chart__halo{fill:var(--purple-500);opacity:0;transition:opacity 240ms var(--ease-out)}
+.rp-chart__point:hover .rp-chart__halo{opacity:.20}
+.rp-chart__point--role .rp-chart__dotmark{fill:var(--purple-400);stroke:var(--purple-300);stroke-width:1.5}
+.rp-chart__point--ship .rp-chart__dotmark,.rp-chart__point--talk .rp-chart__dotmark{fill:var(--bg-elev-1);stroke:var(--purple-400);stroke-width:1.8}
+.rp-chart__point:hover .rp-chart__dotmark{fill:var(--purple-300);stroke:var(--purple-200)}
+.rp-chart__plabel{font-family:var(--font-sans);font-size:12px;font-weight:500;fill:var(--fg-2);pointer-events:none;letter-spacing:-0.005em}
+.rp-chart__point:hover .rp-chart__plabel{fill:var(--fg-1)}
+.rp-chart__end{fill:var(--purple-300);filter:drop-shadow(0 0 12px rgba(124,58,237,.55))}
+.rp-chart__legend{display:flex;gap:22px;justify-content:flex-end;padding:6px 14px 8px;font:500 12px var(--font-sans);color:var(--fg-3)}
+.rp-chart__legend-item{display:inline-flex;align-items:center;gap:8px}
+.rp-chart__legend-swatch{width:10px;height:10px;border-radius:50%;display:inline-block}
+.rp-chart__legend-swatch--role{background:var(--purple-400);box-shadow:0 0 0 1.5px var(--purple-300) inset}
+.rp-chart__legend-swatch--ship{background:transparent;box-shadow:0 0 0 1.5px var(--purple-400) inset}
+.rp-chart__legend-swatch--talk{background:var(--purple-300)}
+
+/* ── Tools ── */
+.rp-tools__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rp-tool{background:var(--bg-elev-1);border:1px solid var(--border-1);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;transition:all 320ms var(--ease-out)}
+.rp-tool:hover{background:var(--bg-elev-2);border-color:var(--border-accent);transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,0,0,.4),0 0 28px rgba(124,58,237,.18)}
+.rp-tool header{display:flex;align-items:center;gap:12px}
+.rp-tool__icon{width:36px;height:36px;border-radius:10px;background:rgba(124,58,237,.14);border:1px solid rgba(124,58,237,.25);color:var(--purple-300);display:grid;place-items:center}
+.rp-tool__name{font-size:16px;font-weight:600;color:var(--fg-1)}
+.rp-tool__desc{font-size:13.5px;line-height:1.55;color:var(--fg-2);flex:1}
+.rp-tool__open{display:inline-flex;align-items:center;gap:8px;color:var(--purple-400);font-size:13.5px;font-weight:500;white-space:nowrap;transition:gap 240ms var(--ease-out),color 240ms}
+.rp-tool:hover .rp-tool__open{gap:12px;color:var(--purple-300)}
+.rp-tools__more{display:flex;justify-content:center;margin-top:36px}
+html[data-theme="light"] .rp-tool{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 24px rgba(15,10,31,.06)}
+
+/* ── Contact CTA (shubhamgl-inspired card layout) ── */
+.rp-cta { display: flex; flex-direction: column; gap: 44px; }
+.rp-cta__avail { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:500; color:var(--fg-3); margin-bottom:4px; }
+.rp-cta__avail-dot { width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 8px rgba(34,197,94,.50); animation:pulse-dot 2.4s ease-in-out infinite; flex-shrink:0; }
+@keyframes pulse-dot { 0%,100%{box-shadow:0 0 8px rgba(34,197,94,.50)} 50%{box-shadow:0 0 18px rgba(34,197,94,.90)} }
+.rp-cta__h2 { font-family:var(--font-display); font-size:clamp(32px,4.5vw,60px); font-weight:900; color:var(--fg-1); line-height:1.05; letter-spacing:-0.01em; margin:10px 0 16px; text-wrap:balance; }
+.rp-cta__h2 .hl { color:var(--purple-300); }
+html[data-theme="light"] .rp-cta__h2 .hl { color:var(--purple-600); }
+.rp-cta__lede { font-size:0.9375rem; line-height:1.75; color:var(--fg-2); max-width:54ch; }
+.rp-cta__cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.rp-cta__card { display:flex; flex-direction:column; padding:28px 24px 24px; background:var(--bg-elev-1); border:1px solid var(--border-accent); border-radius:16px; text-decoration:none; color:inherit; cursor:pointer; transition:border-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out), transform 260ms var(--ease-out); }
+.rp-cta__card:hover { border-color:rgba(168,121,255,.48); box-shadow:0 0 0 1px rgba(168,121,255,.16), 0 10px 36px rgba(124,58,237,.18); transform:translateY(-3px); }
+.rp-cta__card-icon { width:40px; height:40px; border-radius:11px; background:rgba(124,58,237,.12); border:1px solid rgba(124,58,237,.22); color:var(--purple-300); display:grid; place-items:center; margin-bottom:20px; flex-shrink:0; transition:background 260ms var(--ease-out), border-color 260ms var(--ease-out); }
+.rp-cta__card:hover .rp-cta__card-icon { background:rgba(124,58,237,.22); border-color:var(--purple-400); color:var(--purple-200); }
+.rp-cta__card-channel { display:block; font-size:10.5px; font-weight:600; color:var(--fg-3); letter-spacing:.10em; text-transform:uppercase; margin-bottom:8px; }
+.rp-cta__card-tagline { font-size:1rem; font-weight:600; color:var(--fg-1); line-height:1.3; letter-spacing:-.01em; margin-bottom:8px; }
+.rp-cta__card-desc { font-size:13px; line-height:1.65; color:var(--fg-3); flex:1; margin-bottom:22px; }
+.rp-cta__card-cta { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:500; color:var(--purple-300); margin-top:auto; }
+.rp-cta__card:hover .rp-cta__card-cta { color:var(--purple-200); }
+.rp-cta__card-cta svg { transition:transform 220ms var(--ease-out); }
+.rp-cta__card:hover .rp-cta__card-cta svg { transform:translateX(4px); }
+
+/* ── Footer ── */
+.rp-footer{border-top:1px solid var(--divider);padding:28px 0}
+.rp-footer__row{display:flex;justify-content:space-between;align-items:center}
+.rp-footer__brand{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--fg-3)}
+.rp-footer__sign{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--fg-3);white-space:nowrap}
+
+/* ── Modal ── */
+.rp-modal{position:fixed;inset:0;background:rgba(2,0,8,.78);backdrop-filter:blur(10px);display:grid;place-items:center;z-index:100;animation:fade 240ms var(--ease-out)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.rp-modal__panel{width:min(520px,calc(100vw - 48px));background:var(--bg-elev-1);border:1px solid var(--border-accent);border-radius:18px;padding:32px 32px 28px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(124,58,237,.25);animation:lift 320ms var(--ease-out)}
+@keyframes lift{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.rp-modal__close{position:absolute;top:16px;right:16px;background:transparent;border:1px solid var(--border-1);color:var(--fg-2);width:32px;height:32px;border-radius:8px;display:grid;place-items:center;cursor:pointer;transition:all 200ms var(--ease-out)}
+.rp-modal__close:hover{color:#fff;border-color:var(--border-accent)}
+.rp-modal__head{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.rp-modal__icon{width:48px;height:48px;border-radius:12px;background:rgba(124,58,237,.14);border:1px solid rgba(124,58,237,.25);color:var(--purple-300);display:grid;place-items:center}
+.rp-modal__title{font-size:24px;font-weight:600;color:var(--fg-1);letter-spacing:-0.02em}
+.rp-modal__desc{font-size:14px;line-height:1.7;color:var(--fg-2);margin-bottom:16px}
+.rp-modal__list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.rp-modal__list li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--fg-2)}
+.rp-modal__list li .rp-icon{color:var(--purple-300)}
+.rp-modal__cta{display:flex;gap:14px;align-items:center}
+
+/* ── Custom cursor ── */
+.rp-cursor-ring,.rp-cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;will-change:transform}
+.rp-cursor-ring{width:26px;height:26px;border:1.5px solid var(--purple-300);border-radius:50%;transition:width 200ms var(--ease-out),height 200ms var(--ease-out),background 200ms var(--ease-out),border-color 200ms var(--ease-out);mix-blend-mode:difference}
+.rp-cursor-dot{width:4px;height:4px;background:var(--purple-200);border-radius:50%;transition:opacity 200ms var(--ease-out)}
+.rp-cursor-ring.hover{width:46px;height:46px;background:rgba(124,58,237,.12);box-shadow:0 0 30px rgba(124,58,237,.35);mix-blend-mode:normal}
+.rp-cursor-dot.hover{opacity:0}
+.rp-cursor-ring.press{width:16px;height:16px;background:var(--purple-400);border-color:var(--purple-400)}
+.rp-cursor-dot.press{opacity:0}
+html[data-theme="light"] .rp-cursor-ring{mix-blend-mode:multiply}
+html[data-theme="light"] .rp-cursor-ring.hover{mix-blend-mode:normal}
+@media(pointer:coarse){.rp-cursor-ring,.rp-cursor-dot{display:none}}
+
+/* ── Neural network background canvas ── */
+#bg-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Lift all page content above the canvas — exclude the cursor elements */
+header, .rp-hero, .rp-hero-pg1, .rp-hero-pg2, .section, .rp-footer,
+#app > *:not(.rp-cursor-ring):not(.rp-cursor-dot) {
+  position: relative;
+  z-index: 1;
+}
+/* Ensure cursor always floats above everything */
+.rp-cursor-ring,
+.rp-cursor-dot {
+  position: fixed !important;
+  z-index: 9999 !important;
+}
+
+/* Make everything transparent so the canvas shows through the full page */
+html { background: #060309 !important; }
+html[data-theme="light"] { background: #FAF7FF !important; }
+body { background: transparent !important; }
+.section { background: transparent !important; }
+.rp-footer { background: transparent !important; }
+.rp-hero { background: transparent !important; }
+
+/* ── Full-width layout — ~4 cm side padding ── */
+.wrap,
+.rp-nav,
+.rp-hero {
+  max-width: 100%;
+  padding-left:  clamp(40px, 10vw, 150px);
+  padding-right: clamp(40px, 10vw, 150px);
+}
+.rp-nav  { padding-top: 28px; padding-bottom: 28px; }
+.rp-hero { padding-top: 56px; padding-bottom: 96px; }
+.rp-footer .wrap { padding-top: 0; padding-bottom: 0; }
+
+/* ── Section panels — floating frosted glass ── */
+.section > .wrap {
+  background: rgba(6, 3, 9, 0.76);
+  border: 1px solid rgba(168, 121, 255, 0.18);
+  border-radius: 20px;
+  padding: 56px clamp(36px, 5vw, 76px) 68px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: border-color 360ms var(--ease-out), box-shadow 360ms var(--ease-out);
+}
+.section > .wrap:hover {
+  border-color: rgba(168, 121, 255, 0.30);
+  box-shadow: 0 0 72px rgba(124, 58, 237, 0.07);
+}
+
+/* Panels already create visual separation — remove the hairline dividers between them */
+.section + .section { border-top: none !important; }
+
+/* ── Per-section vertical rhythm ── */
+#about      { padding: 52px 0 48px; }
+#experience { padding: 72px 0 80px; }
+#contact    { padding: 60px 0 72px; }
+
+/* ── Impact cards ── */
+.rp-impact__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 8px;
+}
+.rp-impact__card {
+  background: var(--bg-elev-1);
+  border: 1px solid var(--border-accent);
+  border-radius: 14px;
+  padding: 28px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 280ms var(--ease-out), box-shadow 280ms var(--ease-out), background-color 280ms var(--ease-out);
+}
+.rp-impact__card:hover {
+  border-color: var(--purple-300);
+  background: var(--bg-elev-2);
+  box-shadow: 0 8px 32px rgba(124, 58, 237, .20);
+}
+.rp-impact__icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(168, 121, 255, 0.22);
+  color: var(--purple-300);
+  display: grid; place-items: center;
+  margin-bottom: 10px;
+}
+.rp-impact__val {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4vw, 56px);
+  font-weight: 900;
+  color: var(--purple-200);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.rp-impact__label {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--fg-2);
+}
+
+/* ── Experience + Contact: wider boxes, 50% transparent, animation visible ── */
+#experience > .wrap,
+#contact > .wrap {
+  max-width: clamp(820px, 93vw, 1180px);
+  margin: 0 auto;
+  background: rgba(6, 3, 9, 0.50);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* ── Timeline bullets — increased font size ── */
+.rp-timeline__bullets li { font-size: 0.9375rem; line-height: 1.65; }
+
+/* ── Hero identity (left column — avatar + horizontal name peek-reveal) ── */
+.rp-hero__intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* flex ROW: circle on the left, name slides out to the right */
+.rp-hero__id {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  cursor: default;
+  position: relative;
+  z-index: 3; /* floats the revealed name above the right hero column */
+}
+.rp-hero__avatar {
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  border: 2.5px solid var(--purple-400);
+  box-shadow:
+    0 0 0 1px rgba(168,121,255,0.10),
+    0 0 40px rgba(168,121,255,0.20),
+    0 12px 56px rgba(0,0,0,0.36);
+  overflow: hidden;
+  background: var(--bg-elev-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  transition: box-shadow 380ms var(--ease-out), border-color 380ms var(--ease-out);
+}
+.rp-hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+html[data-theme="light"] .rp-hero__avatar {
+  background: rgba(240,235,255,0.90);
+  box-shadow:
+    0 0 0 1px rgba(124,58,237,0.14),
+    0 0 26px rgba(124,58,237,0.14),
+    0 10px 36px rgba(0,0,0,0.10);
+}
+.rp-hero__id:hover .rp-hero__avatar {
+  border-color: var(--purple-200);
+  box-shadow:
+    0 0 0 1px rgba(168,121,255,0.30),
+    0 0 60px rgba(168,121,255,0.38),
+    0 14px 60px rgba(0,0,0,0.36);
+}
+/* Namecard: full text visible at rest, ~10% of left edge tucked behind circle via z-index */
+.rp-hero__namecard {
+  margin-left: -54px;   /* pulls text 54px behind the circle's right edge */
+  align-self: center;
+  position: relative;
+  z-index: 1;           /* circle (z-index:2) paints over the overlapping portion */
+  transform: translateX(0);
+  transition: transform 500ms var(--ease-out);
+  will-change: transform;
+}
+.rp-hero__id:hover .rp-hero__namecard {
+  transform: translateX(66px); /* slides clear: 54px tuck + 12px breathing room */
+}
+.rp-hero__hi {
+  font-family: var(--font-display);
+  font-size: clamp(63px, 7.8vw, 108px);
+  font-weight: 900;
+  color: var(--fg-1);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.rp-hero__who {
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 500;
+  color: var(--purple-300);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 15px;
+  white-space: nowrap;
+}
+
+/* ── Theme transition ── */
+html{transition:background-color 320ms var(--ease-out);background:var(--bg)}
+body,.rp-tool,.btn,.rp-themebtn,.rp-seg,.rp-seg__opt{transition:background-color 320ms var(--ease-out),color 320ms var(--ease-out),border-color 320ms var(--ease-out)}
+
+/* ── Responsive ── */
+@media(max-width:900px){
+  .rp-nav{grid-template-columns:1fr auto}
+  .rp-nav__links{display:none}
+  .rp-hero{grid-template-columns:1fr;min-height:auto}
+  .rp-hero__art{order:-1}
+  .section-head{grid-template-columns:1fr;gap:16px}
+  .rp-timeline__row{grid-template-columns:110px 16px 1fr}
+  .rp-timeline__bullets{grid-column:3/4;padding-top:8px}
+  .rp-tools__grid{grid-template-columns:1fr 1fr}
+  .rp-impact__grid{grid-template-columns:1fr 1fr}
+  #experience > .wrap,#contact > .wrap{max-width:100%}
+  .rp-cta__cards{grid-template-columns:1fr 1fr}
+  .rp-exp__head{flex-direction:column;align-items:flex-start;gap:16px}
+  .rp-chart__plabel{font-size:10px}
+  .wrap,.rp-nav,.rp-hero{padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px)}
+  .section > .wrap{padding:40px clamp(20px,4vw,48px) 52px}
+  #about,#experience,#contact{padding:40px 0}
+  .rp-about__stats{gap:24px}
+  .rp-hero__avatar{width:280px;height:280px}
+  .rp-hero__namecard{margin-left:-28px}
+  .rp-hero__id:hover .rp-hero__namecard{transform:translateX(40px)}
+}
+
+/* ── Light mode: theme-aware panel backgrounds ── */
+html[data-theme="light"] .section > .wrap {
+  background: rgba(250, 247, 255, 0.84);
+  border-color: rgba(124, 58, 237, 0.20);
+}
+html[data-theme="light"] #experience > .wrap,
+html[data-theme="light"] #contact > .wrap {
+  background: rgba(250, 247, 255, 0.50);
+}
+html[data-theme="light"] header.rp-nav.is-scrolled {
+  background: rgba(250, 247, 255, 0.92);
+  border-bottom-color: rgba(124, 58, 237, 0.15);
+}
+
+/* ── Sticky nav — scroll-aware backdrop ── */
+header.rp-nav {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 20 !important;
+  transition: background-color 260ms var(--ease-out), border-color 260ms var(--ease-out), transform 420ms var(--ease-out);
+}
+header.rp-nav.rp-nav--hidden {
+  transform: translateY(-110%);
+  pointer-events: none;
+}
+header.rp-nav.is-scrolled {
+  background: rgba(6, 3, 9, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(168, 121, 255, 0.14);
+}
+
+/* ── Focus visible ── */
+:focus-visible {
+  outline: 2px solid var(--purple-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* ── Touch targets ── */
+.rp-nav__link { padding: 12px 0; min-height: 44px; display: inline-flex; align-items: center; }
+.rp-themebtn  { min-width: 44px; min-height: 44px; }
+
+/* ── Section h2 fluid ── */
+.section-head h2 { font-size: clamp(26px, 3vw, 36px); }
+
+/* ── Section reveal entrance ── */
+.rp-section-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 660ms var(--ease-out), transform 660ms var(--ease-out);
+}
+.rp-section-reveal.is-visible { opacity: 1; transform: none; }
+
+/* ── Hero entrance — staggered columns ── */
+@keyframes rp-hero-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: none; }
+}
+.rp-hero-pg1 .rp-hero__id    { animation: rp-hero-in 720ms var(--ease-out) both; }
+.rp-hero-pg2__inner          { animation: rp-hero-in 720ms var(--ease-out) both; }
+
+/* ── Mobile — phones ≤ 640px ────────────────────────────────────────── */
+@media(max-width: 640px) {
+
+  /* Outer padding */
+  .wrap, .rp-nav, .rp-hero {
+    padding-left:  20px !important;
+    padding-right: 20px !important;
+  }
+  .rp-nav  { padding-top: 18px !important; padding-bottom: 18px !important; }
+  .rp-hero-pg1, .rp-hero-pg2 { padding-left: 20px; padding-right: 20px; }
+
+  /* Section panels */
+  .section > .wrap   { padding: 32px 20px 40px; }
+  .section-head      { margin-bottom: 24px; }
+  #about             { padding: 28px 0; }
+  #experience        { padding: 32px 0 36px; }
+  #contact           { padding: 28px 0 40px; }
+
+  /* ── Hero pg1: vertical stack, centered ── */
+  .rp-hero__id {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .rp-hero__avatar { width: 200px; height: 200px; }
+  /* Disable the peek-behind tuck — meaningless on touch */
+  .rp-hero__namecard {
+    margin-left: 0 !important;
+    text-align: center;
+    transform: none !important;
+    transition: none !important;
+  }
+  .rp-hero__id:hover .rp-hero__namecard { transform: none !important; }
+  .rp-hero__hi  { font-size: clamp(42px, 11vw, 60px); }
+  .rp-hero__who { font-size: 13px; margin-top: 8px; }
+
+  /* ── Hero pg2: display text smaller ── */
+  .rp-display { font-size: clamp(34px, 8.8vw, 82px); }
+  .rp-hero-pg2__inner { max-width: 100%; }
+  .rp-hero__actions { gap: 12px; }
+  .rp-hero__lede { margin-bottom: 28px; }
+
+  /* ── Timeline: single-column, hide decorative axis ── */
+  .rp-timeline__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 20px 0;
+  }
+  .rp-timeline__axis          { display: none; }
+  .rp-timeline__bullets       { grid-column: 1; padding-top: 6px; }
+  .rp-timeline__who .role     { font-size: 16px; }
+
+  /* ── Experience head ── */
+  .rp-exp__head { margin-bottom: 20px; }
+
+  /* ── Impact cards ── */
+  .rp-impact__card { padding: 18px 14px 16px; }
+  .rp-impact__val  { font-size: clamp(28px, 7.5vw, 40px); }
+
+  /* ── Tools: single column ── */
+  .rp-tools__grid { grid-template-columns: 1fr; gap: 12px; }
+
+  /* ── Contact cards: single column ── */
+  .rp-cta__cards { grid-template-columns: 1fr; gap: 12px; }
+  .rp-cta        { gap: 28px; }
+
+  /* ── About stats spacing ── */
+  .rp-about__stats { gap: 16px; }
+
+  /* ── Footer: stack vertically ── */
+  .rp-footer__row  { flex-direction: column; gap: 10px; text-align: center; }
+  .rp-footer__sign { white-space: normal; justify-content: center; }
+}
+
+/* ── Reduced motion — global kill switch ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .rp-hero__id, .rp-hero__copy { animation: none; opacity: 1; transform: none; }
+  .rp-hero__namecard { transform: none !important; transition: none !important; }
+  .rp-section-reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div id="app"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+<script>
+(function(){try{var t=localStorage.getItem('rp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+</script>
+
+<script type="text/babel">
+// ── SVG assets (inlined) ──────────────────────────────────────────────────────
+const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 44" fill="none">
+  <path d="M4 4 L4 40" stroke="#7C3AED" stroke-width="5" stroke-linecap="square"/>
+  <path d="M4 4 L20 4 L28 12 L28 16 L20 24 L4 24" stroke="#7C3AED" stroke-width="5" stroke-linejoin="miter" stroke-linecap="square" fill="none"/>
+  <path d="M16 24 L28 40" stroke="#7C3AED" stroke-width="5" stroke-linecap="square"/>
+  <path d="M34 4 L34 40" stroke="#7C3AED" stroke-width="5" stroke-linecap="square"/>
+  <path d="M34 4 L50 4 L58 12 L58 16 L50 24 L34 24" stroke="#7C3AED" stroke-width="5" stroke-linejoin="miter" stroke-linecap="square" fill="none"/>
+</svg>`;
+
+function RPLogo({ width = 40 }) {
+  return <span style={{ display:'inline-flex', width }} dangerouslySetInnerHTML={{ __html: LOGO_SVG }} />;
+}
+
+function HeroCurve() {
+  return (
+    <svg viewBox="0 0 400 400" fill="none" style={{ width:'100%', maxWidth:480, height:'auto' }}>
+      <defs>
+        <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.25"/>
+          <stop offset="70%" stopColor="#7C3AED" stopOpacity="0.04"/>
+          <stop offset="100%" stopColor="#7C3AED" stopOpacity="0"/>
+        </radialGradient>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <circle cx="200" cy="200" r="170" fill="url(#halo)"/>
+      <circle cx="200" cy="200" r="170" stroke="rgba(168,121,255,0.18)" strokeWidth="1" fill="none"/>
+      <g fill="rgba(168,121,255,0.35)">
+        {[160,180,200,220,240].map(cy =>
+          [80,100,120,140,160,180].map(cx =>
+            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="1.4"/>
+          )
+        )}
+      </g>
+      <path d="M40 280 C 70 270, 90 250, 110 245 S 140 270, 165 245 S 200 200, 230 195 S 260 220, 285 180 S 320 130, 360 80"
+        stroke="#A879FF" strokeWidth="2" fill="none" strokeLinecap="round" filter="url(#glow)"/>
+      <circle cx="360" cy="80" r="7" fill="#060309" stroke="#A879FF" strokeWidth="2"/>
+      <circle cx="360" cy="80" r="2.5" fill="#FFFFFF"/>
+    </svg>
+  );
+}
+
+// ── Icon ──────────────────────────────────────────────────────────────────────
+const ICONS = {
+  'arrow-right':    <><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></>,
+  'arrow-up-right': <><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></>,
+  'download':       <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></>,
+  'check':          <polyline points="20 6 9 17 4 12"/>,
+  'x':              <><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>,
+  'file-text':      <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></>,
+  'bar-chart':      <><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></>,
+  'trending-up':    <><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></>,
+  'message-square': <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>,
+  'mail':           <><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></>,
+  'linkedin':       <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></>,
+  'github':         <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>,
+  'heart':          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>,
+  'sun':            <><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></>,
+  'moon':           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>,
+  'list':           <><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></>,
+  'activity':       <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>,
+  'phone':          <><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22L6.6 2a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.51 9.69a16 16 0 0 0 6.29 6.29l1.85-1.85a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></>,
+  'calendar':       <><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></>,
+  'chevron-down':   <polyline points="6 9 12 15 18 9"/>,
+};
+function Icon({ name, size=16, style, className='' }) {
+  return (
+    <svg className={`rp-icon ${className}`} aria-label={name} width={size} height={size}
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75"
+      strokeLinecap="round" strokeLinejoin="round"
+      style={{ display:'inline-block', flexShrink:0, ...style }}>
+      {ICONS[name]||null}
+    </svg>
+  );
+}
+
+// ── Cursor ────────────────────────────────────────────────────────────────────
+function Cursor() {
+  const ringRef=React.useRef(null), dotRef=React.useRef(null);
+  const target=React.useRef({x:-100,y:-100}), pos=React.useRef({rx:-100,ry:-100,dx:-100,dy:-100});
+  const [mode,setMode]=React.useState('rest');
+  React.useEffect(()=>{
+    if(window.matchMedia('(pointer:coarse)').matches)return;
+    const onMove=e=>{target.current.x=e.clientX;target.current.y=e.clientY};
+    const onDown=()=>setMode('press');
+    const onUp=()=>setMode(m=>m==='press'?'hover':'rest');
+    const onOver=e=>{if(e.target.closest('[data-cursor],a,button,input,textarea'))setMode('hover')};
+    const onOut=e=>{const t=e.target.closest('[data-cursor],a,button,input,textarea');if(t&&!t.contains(e.relatedTarget))setMode('rest')};
+    window.addEventListener('mousemove',onMove,{passive:true});
+    window.addEventListener('mousedown',onDown);
+    window.addEventListener('mouseup',onUp);
+    document.addEventListener('mouseover',onOver);
+    document.addEventListener('mouseout',onOut);
+    let raf=0;
+    const loop=()=>{
+      const p=pos.current,t=target.current;
+      p.rx+=(t.x-p.rx)*.18;p.ry+=(t.y-p.ry)*.18;
+      p.dx+=(t.x-p.dx)*.45;p.dy+=(t.y-p.dy)*.45;
+      if(ringRef.current)ringRef.current.style.transform=`translate(${p.rx}px,${p.ry}px) translate(-50%,-50%)`;
+      if(dotRef.current)dotRef.current.style.transform=`translate(${p.dx}px,${p.dy}px) translate(-50%,-50%)`;
+      raf=requestAnimationFrame(loop);
+    };
+    raf=requestAnimationFrame(loop);
+    return()=>{cancelAnimationFrame(raf);window.removeEventListener('mousemove',onMove);window.removeEventListener('mousedown',onDown);window.removeEventListener('mouseup',onUp);document.removeEventListener('mouseover',onOver);document.removeEventListener('mouseout',onOut)};
+  },[]);
+  return(<><div ref={ringRef} className={`rp-cursor-ring ${mode}`} aria-hidden="true"/><div ref={dotRef} className={`rp-cursor-dot ${mode}`} aria-hidden="true"/></>);
+}
+
+// ── Nav ───────────────────────────────────────────────────────────────────────
+function Nav({active='Home',onNavigate,theme,onToggleTheme,visible=true}){
+  const items=['Home','About','Experience','Contact'];
+  const [scrolled,setScrolled]=React.useState(false);
+  React.useEffect(()=>{
+    const fn=()=>setScrolled(window.scrollY>24);
+    window.addEventListener('scroll',fn,{passive:true});
+    fn();
+    return()=>window.removeEventListener('scroll',fn);
+  },[]);
+  return(
+    <header className={`rp-nav${scrolled?' is-scrolled':''}${!visible?' rp-nav--hidden':''}`}>
+      <a href="#" className="rp-nav__brand" data-cursor onClick={e=>{e.preventDefault();onNavigate&&onNavigate('Home')}}>
+        <RPLogo width={40}/>
+      </a>
+      <nav className="rp-nav__links">
+        {items.map(it=>(
+          <a key={it} href="#" data-cursor className={`rp-nav__link ${active===it?'is-active':''}`}
+            onClick={e=>{e.preventDefault();onNavigate&&onNavigate(it)}}>{it}</a>
+        ))}
+      </nav>
+      <div className="rp-nav__end">
+        <button className="rp-themebtn" data-cursor
+          aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}
+          onClick={onToggleTheme}>
+          {theme==='dark'?<Icon name="sun" size={16}/>:<Icon name="moon" size={16}/>}
+        </button>
+      </div>
+    </header>
+  );
+}
+
+// ── Hero ──────────────────────────────────────────────────────────────────────
+function Hero({onPrimary,onSecondary}){
+  return(
+    <>
+      {/* ── Page 1: avatar + name only ── */}
+      <section className="rp-hero-pg1" id="home">
+        <div className="rp-hero__id">
+          <div className="rp-hero__avatar">
+            <img src="rahul.jpg" alt="Rahul Patwardhan" className="rp-hero__photo"/>
+          </div>
+          <div className="rp-hero__namecard">
+            <p className="rp-hero__hi">Rahul</p>
+            <p className="rp-hero__hi">Patwardhan</p>
+            <p className="rp-hero__who">Lead Data Analyst</p>
+          </div>
+        </div>
+        <div className="rp-scroll-hint">
+          <Icon name="chevron-down" size={18}/>
+          <span>scroll</span>
+        </div>
+      </section>
+      {/* ── Page 2: tagline + lede + CTA ── */}
+      <section className="rp-hero-pg2">
+        <div className="rp-hero-pg2__inner">
+          <h1 className="rp-display">Data-Driven.<br/>Product-Focused.<br/><span className="hl">Impact-Oriented.</span></h1>
+          <p className="rp-hero__lede">Lead Data Analyst at DecisionTree Analytics. I turn complex data into actionable insights — from KPI frameworks and executive dashboards to automated workflows that free teams to do their best work.</p>
+          <div className="rp-hero__actions">
+            <button className="btn btn-primary" data-cursor onClick={onPrimary}>View My Work <Icon name="arrow-right" size={16}/></button>
+            <button className="btn btn-ghost" data-cursor onClick={onSecondary}>Let's Connect <Icon name="arrow-right" size={16}/></button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+// ── Scroll-reveal hook ────────────────────────────────────────────────────────
+function useReveal(threshold=0.1){
+  const ref=React.useRef(null);
+  React.useEffect(()=>{
+    const el=ref.current;
+    if(!el) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('is-visible');return;}
+    const obs=new IntersectionObserver(([e])=>{
+      if(e.isIntersecting){el.classList.add('is-visible');obs.disconnect();}
+    },{threshold});
+    obs.observe(el);
+    return()=>obs.disconnect();
+  },[]);
+  return ref;
+}
+
+// ── Impact Created ────────────────────────────────────────────────────────────
+const IMPACTS = [
+  { icon: 'trending-up', val: '4.5+',  label: 'Years in analytics' },
+  { icon: 'bar-chart',   val: '50+',   label: 'Executive dashboards built' },
+  { icon: 'activity',    val: '30%',   label: 'Reporting latency cut' },
+  { icon: 'check',       val: '8–10',  label: 'Hours of manual work saved weekly' },
+];
+function About(){
+  const wrapRef=useReveal();
+  return(
+    <section className="section" id="about">
+      <div className="wrap rp-section-reveal" ref={wrapRef}>
+        <span className="eyebrow">Impact Created</span>
+        <div className="rp-impact__grid">
+          {IMPACTS.map((m,i)=>(
+            <div key={i} className="rp-impact__card">
+              <div className="rp-impact__icon"><Icon name={m.icon} size={16}/></div>
+              <span className="rp-impact__val">{m.val}</span>
+              <span className="rp-impact__label">{m.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── Experience ────────────────────────────────────────────────────────────────
+const EXP=[
+  {when:'Apr 2026 – Present',dur:'2 mos',role:'Lead Data Analyst',org:'DecisionTree Analytics',bullets:['Drove a 30% reduction in reporting latency by redesigning scalable PostgreSQL schemas, views, and indexed procedures','Defined and owned KPI frameworks including north-star metrics, funnel health, feature adoption, and engagement cohorts','Led migration of Tableau dashboards to Power BI, coordinating with product, engineering, and client stakeholders']},
+  {when:'Apr 2024 – May 2026',dur:'2 yrs 2 mos',role:'Senior Data Analyst',org:'DecisionTree Analytics',bullets:['Built 15+ executive Tableau and Power BI dashboards used in weekly and monthly reviews, directly influencing product prioritisation, sales strategy, and resource allocation','Recovered 8–10 hours of manual effort per week by automating reporting workflows','Designed and maintained database objects including schemas, tables, views, stored procedures, functions, and indexes in PostgreSQL','Received multiple client appreciations for quick turnaround and innovative reporting and analytical solutions']},
+  {when:'Dec 2021 – Apr 2024',dur:'2 yrs 5 mos',role:'Data Analyst',org:'DecisionTree Analytics',bullets:['Created 15+ Tableau dashboards with varying complexity to improve client business performance, decision-making, and discrepancy identification','Automated multiple processes in Google Workspace to easily view recurring business reports','Created ad-hoc Excel reports and dashboards including pivot tables, charts, slicers, and timelines, alongside SQL scripts for quality checks and data analysis']},
+  {when:'Aug 2021 – Oct 2021',dur:'3 mos',role:'Data Analyst Intern',org:'Trainity',bullets:['Conducted EDA on 3 case studies (IMDB Ratings, Credit Analysis, Loan Predictions) using SQL and Excel, identifying patterns that guided business recommendations','Developed SOPs, playbooks, and evaluation frameworks to standardise output quality and streamline analyst ramp time']},
+];
+const CPT=[
+  {t:.05,y:.94,kind:'role', label:'Intern · Trainity',       side:'above'},
+  {t:.18,y:.82,kind:'ship', label:'EDA case studies',        side:'below'},
+  {t:.30,y:.70,kind:'role', label:'Data Analyst · DTA',      side:'above'},
+  {t:.42,y:.57,kind:'ship', label:'15+ Tableau dashboards',  side:'below'},
+  {t:.54,y:.44,kind:'ship', label:'PostgreSQL redesign',     side:'above'},
+  {t:.64,y:.33,kind:'talk', label:'Extra Miler Award',       side:'below'},
+  {t:.74,y:.23,kind:'role', label:'Senior Analyst · DTA',    side:'above'},
+  {t:.84,y:.14,kind:'talk', label:'Value Champion Award',    side:'below'},
+  {t:.96,y:.06,kind:'role', label:'Lead Analyst · DTA',      side:'above'},
+];
+function cy(t){return 1-Math.pow(t,1.6)}
+
+function ExperienceChart(){
+  const W=1120,H=460,pL=64,pR=56,pT=56,pB=56,iW=W-pL-pR,iH=H-pT-pB;
+  const px=t=>pL+t*iW, py=y=>pT+y*iH, eT=.96;
+  const pts=Array.from({length:61},(_,i)=>{const t=(i/60)*eT;return[px(t),py(cy(t))]});
+  const path='M '+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1)+' '+pts.slice(1).map(([x,y])=>`L ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+  const yrs=['2021','2022','2023','2024','2025','2026'];
+  const ex=px(eT),ey=py(cy(eT));
+  return(
+    <figure className="rp-chart" aria-label="Career impact chart">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} className="rp-chart__svg">
+        <defs>
+          <linearGradient id="cgl" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="var(--purple-500)" stopOpacity=".55"/>
+            <stop offset="60%" stopColor="var(--purple-400)" stopOpacity=".95"/>
+            <stop offset="100%" stopColor="var(--purple-300)"/>
+          </linearGradient>
+          <radialGradient id="cgg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="var(--purple-400)" stopOpacity=".55"/>
+            <stop offset="100%" stopColor="var(--purple-400)" stopOpacity="0"/>
+          </radialGradient>
+        </defs>
+        {Array.from({length:20}).map((_,c)=>Array.from({length:8}).map((_,r)=>(
+          <circle key={`${c}-${r}`} cx={pL+(iW/19)*c} cy={pT+(iH/7)*r} r="1" fill="currentColor" className="rp-chart__dot"/>
+        )))}
+        {[.25,.5,.75,1].map((g,i)=><line key={i} x1={pL} x2={W-pR} y1={pT+iH*g} y2={pT+iH*g} className="rp-chart__grid"/>)}
+        <line x1={pL} x2={pL} y1={pT} y2={H-pB} className="rp-chart__axis"/>
+        <line x1={pL} x2={W-pR} y1={H-pB} y2={H-pB} className="rp-chart__axis"/>
+        {yrs.map((y,i)=>{const x=px(i/(yrs.length-1));return(<g key={i}><line x1={x} x2={x} y1={H-pB} y2={H-pB+6} className="rp-chart__axis"/><text x={x} y={H-pB+22} className="rp-chart__ticktext" textAnchor="middle">{y}</text></g>)})}
+        <text x={pL-22} y={pT+iH/2} className="rp-chart__axislabel" textAnchor="middle" transform={`rotate(-90 ${pL-22} ${pT+iH/2})`}>Impact →</text>
+        <path d={`${path} L ${px(eT)} ${H-pB} L ${px(0)} ${H-pB} Z`} className="rp-chart__area"/>
+        <path d={path} className="rp-chart__line" stroke="url(#cgl)"/>
+        {CPT.map((p,i)=>{
+          const cx2=px(p.t),cy2=py(p.y),lY=p.side==='above'?cy2-22:cy2+30;
+          const anc=p.t>.92?'end':p.t<.08?'start':'middle';
+          const lX=anc==='end'?cx2+6:anc==='start'?cx2-6:cx2;
+          return(<g key={i} className={`rp-chart__point rp-chart__point--${p.kind}`}>
+            <circle cx={cx2} cy={cy2} r="18" className="rp-chart__halo"/>
+            <circle cx={cx2} cy={cy2} r={p.kind==='role'?6:4.5} className="rp-chart__dotmark"/>
+            <text x={lX} y={lY} textAnchor={anc} className="rp-chart__plabel">{p.label}</text>
+          </g>);
+        })}
+        <circle cx={ex} cy={ey} r="28" fill="url(#cgg)"/>
+        <circle cx={ex} cy={ey} r="6" className="rp-chart__end"/>
+      </svg>
+      <figcaption className="rp-chart__legend" aria-hidden="true">
+        <span className="rp-chart__legend-item"><span className="rp-chart__legend-swatch rp-chart__legend-swatch--role"/> Role</span>
+        <span className="rp-chart__legend-item"><span className="rp-chart__legend-swatch rp-chart__legend-swatch--ship"/> Ship</span>
+        <span className="rp-chart__legend-item"><span className="rp-chart__legend-swatch rp-chart__legend-swatch--talk"/> Talk</span>
+      </figcaption>
+    </figure>
+  );
+}
+function ExperienceTimeline(){
+  return(
+    <div className="rp-timeline">
+      {EXP.map((x,i)=>(
+        <article key={i} className="rp-timeline__row">
+          <div className="rp-timeline__date"><div className="when">{x.when}</div><div className="dur">{x.dur}</div></div>
+          <div className="rp-timeline__axis"><span className="dot"/></div>
+          <div className="rp-timeline__who"><div className="role">{x.role}</div><div className="org">{x.org}</div></div>
+          {x.bullets.length>0&&<ul className="rp-timeline__bullets">{x.bullets.map((b,j)=><li key={j}>{b}</li>)}</ul>}
+        </article>
+      ))}
+    </div>
+  );
+}
+function Experience(){
+  const wrapRef=useReveal();
+  return(
+    <section className="section" id="experience">
+      <div className="wrap rp-section-reveal" ref={wrapRef}>
+        <span className="eyebrow">Experience</span>
+        <ExperienceTimeline/>
+      </div>
+    </section>
+  );
+}
+
+// ── Contact ───────────────────────────────────────────────────────────────────
+const CONTACT_CARDS = [
+  {
+    icon: 'mail',
+    channel: 'Email',
+    tagline: 'Send a signal',
+    desc: 'Quick question or opportunity? My inbox is always open.',
+    cta: 'Write',
+    href: 'mailto:1998.rahul@gmail.com',
+  },
+  {
+    icon: 'linkedin',
+    channel: 'LinkedIn',
+    tagline: 'Join my network',
+    desc: 'Follow along for data insights and professional updates.',
+    cta: 'Connect',
+    href: 'https://linkedin.com/in/rahulpatwardhan12',
+    external: true,
+  },
+  {
+    icon: 'calendar',
+    channel: 'Calendar',
+    tagline: 'Book a call',
+    desc: 'Grab a 30-minute slot — no back-and-forth needed.',
+    cta: 'Schedule',
+    href: 'https://calendly.com/1998-rahul/30min',
+    external: true,
+  },
+  {
+    icon: 'download',
+    channel: 'Resume',
+    tagline: 'The full picture',
+    desc: 'All the experience, achievements, and skills — one download.',
+    cta: 'Download',
+    href: 'RahulPatwardhan_Resume.pdf',
+    download: true,
+  },
+];
+function Contact(){
+  const wrapRef=useReveal();
+  return(
+    <section className="section" id="contact">
+      <div className="wrap rp-section-reveal" ref={wrapRef}>
+        <div className="rp-cta">
+          <div className="rp-cta__head">
+            <div className="rp-cta__avail">
+              <span className="rp-cta__avail-dot"/>
+              <span>Open to opportunities · Gurugram, India</span>
+            </div>
+            <h2 className="rp-cta__h2">Let's build something <span className="hl">meaningful</span> together.</h2>
+            <p className="rp-cta__lede">Open to data opportunities, product challenges, and conversations worth having. Whether it's a quick question or a big idea — reach out.</p>
+          </div>
+          <div className="rp-cta__cards">
+            {CONTACT_CARDS.map((c,i)=>(
+              <a key={i} className="rp-cta__card" href={c.href}
+                target={c.external?'_blank':undefined}
+                rel={c.external?'noopener noreferrer':undefined}
+                download={c.download||undefined}
+                data-cursor>
+                <div className="rp-cta__card-icon"><Icon name={c.icon} size={18}/></div>
+                <span className="rp-cta__card-channel">{c.channel}</span>
+                <p className="rp-cta__card-tagline">{c.tagline}</p>
+                <p className="rp-cta__card-desc">{c.desc}</p>
+                <span className="rp-cta__card-cta">{c.cta} <Icon name="arrow-right" size={14}/></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+function Footer(){
+  return(
+    <footer className="rp-footer">
+      <div className="wrap rp-footer__row">
+        <div className="rp-footer__brand"><RPLogo width={32}/><span>© 2026 Rahul Patwardhan. All rights reserved.</span></div>
+        <div className="rp-footer__sign">Built with passion <Icon name="heart" size={14} style={{color:'var(--purple-400)'}}/></div>
+      </div>
+    </footer>
+  );
+}
+
+// ── App ───────────────────────────────────────────────────────────────────────
+function App(){
+  const [active,setActive]=React.useState('Home');
+  const [navVisible,setNavVisible]=React.useState(false);
+  const [theme,setTheme]=React.useState(()=>{try{return localStorage.getItem('rp-theme')||'dark'}catch(e){return'dark'}});
+  React.useEffect(()=>{document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('rp-theme',theme)}catch(e){};},[theme]);
+  const toggleTheme=()=>setTheme(t=>t==='dark'?'light':'dark');
+  const scrollTo=id=>{const el=document.getElementById(id);if(!el)return;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-12,behavior:'smooth'})};
+  const onNavigate=item=>{setActive(item);const m={Home:'home',About:'about',Experience:'experience',Contact:'contact'};if(m[item])scrollTo(m[item])};
+  React.useEffect(()=>{
+    const secs=['home','about','experience','contact'],labs={home:'Home',about:'About',experience:'Experience',contact:'Contact'};
+    const onScroll=()=>{
+      let cur='home';
+      for(const id of secs){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<window.innerHeight*.35)cur=id}
+      setActive(labs[cur]||'Home');
+      const pg2=document.querySelector('.rp-hero-pg2');
+      if(pg2) setNavVisible(pg2.getBoundingClientRect().top < window.innerHeight * 0.9);
+    };
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    return()=>window.removeEventListener('scroll',onScroll);
+  },[]);
+  return(<>
+    <Cursor/>
+    <Nav active={active} onNavigate={onNavigate} theme={theme} onToggleTheme={toggleTheme} visible={navVisible}/>
+    <Hero onPrimary={()=>scrollTo('experience')} onSecondary={()=>scrollTo('contact')}/>
+    <About/>
+    <Experience/>
+    <Contact/>
+    <Footer/>
+  </>);
+}
+
+ReactDOM.createRoot(document.getElementById('app')).render(<App/>);
+</script>
+
+<script>
+// ── Neural network background ─────────────────────────────────────────────────
+(function () {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, nodes, animId;
+  const mouse = { x: -999, y: -999 };
+
+  // Purple palette matched to the design system
+  const COL_A = '#A879FF'; // purple-300 — bright nodes
+  const COL_B = '#7C3AED'; // purple-500 — deep nodes
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    initNodes();
+  }
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function initNodes() {
+    const count = 72;
+    nodes = [];
+    for (let i = 0; i < count; i++) {
+      nodes.push({
+        x: rand(0, W), y: rand(0, H),
+        vx: rand(-0.25, 0.25), vy: rand(-0.18, 0.18),
+        r: rand(1.4, 3.2),
+        color: Math.random() > 0.38 ? COL_A : COL_B,
+        pulse: rand(0, Math.PI * 2),
+        pulseSpeed: rand(0.018, 0.045)
+      });
+    }
+  }
+
+  function drawGrid() {
+    ctx.strokeStyle = isLight() ? 'rgba(109, 40, 217, 0.07)' : 'rgba(90, 33, 182, 0.13)';
+    ctx.lineWidth = 0.5;
+    const step = 34;
+    for (let x = 0; x < W; x += step) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += step) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+  }
+
+  function drawEdges() {
+    const maxDist = 115;
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < maxDist) {
+          const alpha = (1 - dist / maxDist) * (isLight() ? 0.40 : 0.30);
+          const bothBright = nodes[i].color === COL_A && nodes[j].color === COL_A;
+          ctx.strokeStyle = bothBright
+            ? `rgba(${isLight() ? '109, 40, 217' : '168, 121, 255'}, ${alpha})`
+            : `rgba(${isLight() ? '91, 33, 182' : '124, 58, 237'}, ${alpha * 0.75})`;
+          ctx.lineWidth = 0.6;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function drawMouseLines() {
+    const maxDist = 135;
+    nodes.forEach(n => {
+      const dx = n.x - mouse.x, dy = n.y - mouse.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < maxDist) {
+        const alpha = (1 - dist / maxDist) * 0.50;
+        ctx.strokeStyle = `rgba(${isLight() ? '109, 40, 217' : '168, 121, 255'}, ${alpha})`;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(mouse.x, mouse.y);
+        ctx.lineTo(n.x, n.y);
+        ctx.stroke();
+      }
+    });
+  }
+
+  function drawNodes() {
+    nodes.forEach(n => {
+      n.pulse += n.pulseSpeed;
+      const glow = 0.4 + 0.3 * Math.sin(n.pulse);
+
+      // Outer glow halo
+      const isBright = n.color === COL_A;
+      const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 5.5);
+      grad.addColorStop(0, isBright
+        ? `rgba(168, 121, 255, ${glow * 0.22})`
+        : `rgba(124,  58, 237, ${glow * 0.22})`);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Core dot
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = n.color;
+      ctx.globalAlpha = 0.72 + 0.28 * glow;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  function moveNodes() {
+    nodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > W) n.vx *= -1;
+      if (n.y < 0 || n.y > H) n.vy *= -1;
+    });
+  }
+
+  function isLight() {
+    return document.documentElement.getAttribute('data-theme') === 'light';
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = isLight() ? '#FAF7FF' : '#060309';
+    ctx.fillRect(0, 0, W, H);
+    drawGrid();
+    drawEdges();
+    drawMouseLines();
+    drawNodes();
+    moveNodes();
+    animId = requestAnimationFrame(loop);
+  }
+
+  // Mouse tracking — works across whole page
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  resize();
+
+  function drawStatic() {
+    ctx.fillStyle = isLight() ? '#FAF7FF' : '#060309';
+    ctx.fillRect(0, 0, W, H);
+    drawGrid(); drawEdges(); drawNodes();
+  }
+
+  if (prefersReduced) {
+    drawStatic();
+    // Redraw static frame when theme toggles
+    new MutationObserver(drawStatic)
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  } else {
+    loop();
+  }
+
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(animId);
+    resize();
+    if (prefersReduced) { drawStatic(); } else { loop(); }
+  });
+})();
+</script>
+</body>
+</html>
