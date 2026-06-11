@@ -175,41 +175,6 @@ html[data-theme="light"] .rp-display .hl{color:var(--purple-600)}
 .rp-timeline__bullets li{font-size:13.5px;color:var(--fg-2);line-height:1.55;padding-left:16px;position:relative}
 .rp-timeline__bullets li::before{content:'';position:absolute;left:4px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--purple-400)}
 
-/* ── Experience head ── */
-.rp-exp__head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:36px}
-.rp-exp__head .eyebrow{margin-bottom:0}
-.rp-seg{display:inline-flex;background:var(--bg-elev-1);border:1px solid var(--border-1);border-radius:999px;padding:4px;gap:2px}
-.rp-seg__opt{appearance:none;background:transparent;border:none;border-radius:999px;padding:8px 16px;font:500 13px var(--font-sans);color:var(--fg-3);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:color 240ms var(--ease-out),background-color 240ms var(--ease-out),box-shadow 240ms var(--ease-out)}
-.rp-seg__opt:hover{color:var(--fg-1)}
-.rp-seg__opt.is-on{background:var(--purple-500);color:#fff;box-shadow:0 0 18px rgba(124,58,237,.35)}
-.rp-exp__body{animation:rp-exp-in 420ms var(--ease-out)}
-@keyframes rp-exp-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-
-/* ── Chart ── */
-.rp-chart{position:relative;border:1px solid var(--border-1);border-radius:var(--radius-lg);background:radial-gradient(circle at 85% 20%,rgba(124,58,237,.10),transparent 55%) var(--bg-elev-1);padding:12px 12px 8px;color:var(--fg-3)}
-.rp-chart__svg{display:block;width:100%;height:auto}
-.rp-chart__dot{fill:var(--fg-3);opacity:.22}
-.rp-chart__grid{stroke:var(--divider);stroke-width:1;stroke-dasharray:2 4}
-.rp-chart__axis{stroke:var(--border-2);stroke-width:1}
-.rp-chart__ticktext{font-family:var(--font-mono);font-size:11px;fill:var(--fg-3);letter-spacing:.06em}
-.rp-chart__axislabel{font-family:var(--font-sans);font-size:10px;fill:var(--fg-3);letter-spacing:.15em;text-transform:uppercase}
-.rp-chart__area{fill:var(--purple-500);opacity:.06}
-.rp-chart__line{fill:none;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 16px rgba(124,58,237,.35))}
-.rp-chart__point .rp-chart__halo{fill:var(--purple-500);opacity:0;transition:opacity 240ms var(--ease-out)}
-.rp-chart__point:hover .rp-chart__halo{opacity:.20}
-.rp-chart__point--role .rp-chart__dotmark{fill:var(--purple-400);stroke:var(--purple-300);stroke-width:1.5}
-.rp-chart__point--ship .rp-chart__dotmark,.rp-chart__point--talk .rp-chart__dotmark{fill:var(--bg-elev-1);stroke:var(--purple-400);stroke-width:1.8}
-.rp-chart__point:hover .rp-chart__dotmark{fill:var(--purple-300);stroke:var(--purple-200)}
-.rp-chart__plabel{font-family:var(--font-sans);font-size:12px;font-weight:500;fill:var(--fg-2);pointer-events:none;letter-spacing:-0.005em}
-.rp-chart__point:hover .rp-chart__plabel{fill:var(--fg-1)}
-.rp-chart__end{fill:var(--purple-300);filter:drop-shadow(0 0 12px rgba(124,58,237,.55))}
-.rp-chart__legend{display:flex;gap:22px;justify-content:flex-end;padding:6px 14px 8px;font:500 12px var(--font-sans);color:var(--fg-3)}
-.rp-chart__legend-item{display:inline-flex;align-items:center;gap:8px}
-.rp-chart__legend-swatch{width:10px;height:10px;border-radius:50%;display:inline-block}
-.rp-chart__legend-swatch--role{background:var(--purple-400);box-shadow:0 0 0 1.5px var(--purple-300) inset}
-.rp-chart__legend-swatch--ship{background:transparent;box-shadow:0 0 0 1.5px var(--purple-400) inset}
-.rp-chart__legend-swatch--talk{background:var(--purple-300)}
-
 /* ── Tools ── */
 .rp-tools__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .rp-tool{background:var(--bg-elev-1);border:1px solid var(--border-1);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;transition:all 320ms var(--ease-out)}
@@ -491,7 +456,7 @@ html[data-theme="light"] .rp-hero__avatar {
 
 /* ── Theme transition ── */
 html{transition:background-color 320ms var(--ease-out);background:var(--bg)}
-body,.rp-tool,.btn,.rp-themebtn,.rp-seg,.rp-seg__opt{transition:background-color 320ms var(--ease-out),color 320ms var(--ease-out),border-color 320ms var(--ease-out)}
+body,.rp-tool,.btn,.rp-themebtn{transition:background-color 320ms var(--ease-out),color 320ms var(--ease-out),border-color 320ms var(--ease-out)}
 
 /* ── Responsive ── */
 @media(max-width:900px){
@@ -506,8 +471,6 @@ body,.rp-tool,.btn,.rp-themebtn,.rp-seg,.rp-seg__opt{transition:background-color
   .rp-impact__grid{grid-template-columns:1fr 1fr}
   #experience > .wrap,#contact > .wrap{max-width:100%}
   .rp-cta__cards{grid-template-columns:1fr 1fr}
-  .rp-exp__head{flex-direction:column;align-items:flex-start;gap:16px}
-  .rp-chart__plabel{font-size:10px}
   .wrap,.rp-nav,.rp-hero{padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px)}
   .section > .wrap{padding:40px clamp(20px,4vw,48px) 52px}
   #about,#experience,#contact{padding:40px 0}
@@ -579,7 +542,100 @@ header.rp-nav.is-scrolled {
   to   { opacity: 1; transform: none; }
 }
 .rp-hero-pg1 .rp-hero__id    { animation: rp-hero-in 720ms var(--ease-out) both; }
-.rp-hero-pg2__inner          { animation: rp-hero-in 720ms var(--ease-out) both; }
+
+/* ════ Data & Product theme layer ════════════════════════════════════ */
+
+/* ── Scroll progress — pipeline bar ── */
+.rp-progress{position:fixed !important;top:0;left:0;right:0;height:3px;z-index:60 !important;pointer-events:none}
+.rp-progress__bar{height:100%;background:linear-gradient(90deg,var(--purple-600),var(--purple-400) 55%,var(--purple-200));transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 14px rgba(124,58,237,.6);will-change:transform}
+
+/* ── Avatar instrumentation — orbit rings + satellites ── */
+.rp-hero__avatarwrap{position:relative;flex-shrink:0}
+.rp-hero__ring{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.rp-hero__ring--1{inset:-20px;border:1.5px dashed rgba(168,121,255,.32);animation:rp-orbit 42s linear infinite}
+.rp-hero__ring--2{inset:-42px;border:1px dotted rgba(168,121,255,.16);animation:rp-orbit 70s linear infinite reverse}
+@keyframes rp-orbit{to{transform:rotate(360deg)}}
+.rp-hero__sat{position:absolute;top:-5px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--purple-300);box-shadow:0 0 14px rgba(168,121,255,.85)}
+.rp-hero__sat--b{top:auto;left:auto;bottom:8%;right:8%;width:7px;height:7px;background:var(--purple-400)}
+
+/* ── Floating KPI chips ── */
+.rp-chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(11,7,20,.78);border:1px solid rgba(168,121,255,.30);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 12px var(--font-mono);letter-spacing:.01em;color:var(--fg-2);box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap;animation:rp-float 6.5s ease-in-out infinite;pointer-events:none}
+.rp-chip .rp-icon{color:var(--purple-300)}
+.rp-chip b{color:var(--purple-200);font-weight:600}
+.rp-chip--1{top:1%;left:-32%}
+.rp-chip--2{bottom:16%;left:-40%;animation-delay:-2.2s}
+.rp-chip--3{bottom:-9%;left:26%;animation-delay:-4.4s}
+@keyframes rp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+html[data-theme="light"] .rp-chip{background:rgba(255,255,255,.88);border-color:rgba(124,58,237,.26);box-shadow:0 10px 26px rgba(15,10,31,.10)}
+
+/* ── Terminal caret after the title ── */
+.rp-hero__who::after{content:'';display:inline-block;width:10px;height:1.05em;margin-left:10px;vertical-align:text-bottom;background:var(--purple-300);animation:rp-caret 1.15s steps(2,start) infinite}
+@keyframes rp-caret{to{visibility:hidden}}
+
+/* ── Hero pg2 — scroll-triggered staggered reveal ── */
+.rp-hero-pg2__inner .rp-display .line{display:block;opacity:0;transform:translateY(44px)}
+.rp-hero-pg2__inner .rp-hero__lede,
+.rp-hero-pg2__inner .rp-hero__actions{opacity:0;transform:translateY(22px)}
+.rp-hero-pg2__inner.is-visible .rp-display .line,
+.rp-hero-pg2__inner.is-visible .rp-hero__lede,
+.rp-hero-pg2__inner.is-visible .rp-hero__actions{opacity:1;transform:none;transition:opacity 640ms var(--ease-out),transform 640ms var(--ease-out)}
+.rp-hero-pg2__inner.is-visible .rp-display .line:nth-child(2){transition-delay:120ms}
+.rp-hero-pg2__inner.is-visible .rp-display .line:nth-child(3){transition-delay:240ms}
+.rp-hero-pg2__inner.is-visible .rp-hero__lede{transition-delay:380ms}
+.rp-hero-pg2__inner.is-visible .rp-hero__actions{transition-delay:480ms}
+
+/* ── Hero sparkline — draws itself in ── */
+.rp-hero__spark{margin-top:44px;width:min(440px,100%);height:auto;overflow:visible;display:block}
+.rp-hero__spark path{stroke-dasharray:1;stroke-dashoffset:1}
+.rp-hero-pg2__inner.is-visible .rp-hero__spark path{stroke-dashoffset:0;transition:stroke-dashoffset 1700ms var(--ease-out) 560ms}
+.rp-hero__spark .dot{opacity:0;transition:opacity 420ms var(--ease-out) 2150ms}
+.rp-hero-pg2__inner.is-visible .rp-hero__spark .dot{opacity:1}
+.rp-hero__spark .dot--halo{opacity:0;transition:opacity 420ms var(--ease-out) 2150ms;transform-box:fill-box;transform-origin:center}
+.rp-hero-pg2__inner.is-visible .rp-hero__spark .dot--halo{opacity:.18;animation:rp-halo 2.8s ease-in-out 2.4s infinite}
+@keyframes rp-halo{0%,100%{transform:scale(1)}50%{transform:scale(1.55)}}
+
+/* ── Skills ticker ── */
+.rp-ticker{--tgap:60px;position:relative;z-index:1;overflow:hidden;padding:17px 0;border-top:1px solid rgba(168,121,255,.13);border-bottom:1px solid rgba(168,121,255,.13);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.rp-ticker__track{display:flex;gap:var(--tgap);width:max-content;animation:rp-marquee 36s linear infinite}
+.rp-ticker:hover .rp-ticker__track{animation-play-state:paused}
+.rp-ticker__list{display:flex;gap:var(--tgap)}
+.rp-ticker__item{display:inline-flex;align-items:center;gap:var(--tgap);font:500 12.5px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3);white-space:nowrap}
+.rp-ticker__item::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--purple-400);opacity:.65}
+@keyframes rp-marquee{to{transform:translateX(calc(-50% - var(--tgap)/2))}}
+html[data-theme="light"] .rp-ticker{border-top-color:rgba(124,58,237,.16);border-bottom-color:rgba(124,58,237,.16)}
+
+/* ── Spotlight hover on cards ── */
+.rp-spot{position:relative;overflow:hidden}
+.rp-spot::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 340ms var(--ease-out);background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(168,121,255,.13),transparent 70%);pointer-events:none}
+.rp-spot:hover::before{opacity:1}
+
+/* ── Staggered card cascade on section reveal ── */
+.rp-section-reveal:not(.is-visible) .rp-impact__card,
+.rp-section-reveal:not(.is-visible) .rp-cta__card{opacity:0}
+.rp-section-reveal.is-visible .rp-impact__card,
+.rp-section-reveal.is-visible .rp-cta__card{animation:rp-card-in 560ms var(--ease-out) backwards;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes rp-card-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ── Eyebrows — query-prompt styling ── */
+.eyebrow{font-family:var(--font-mono)}
+.eyebrow::before{content:'// ';color:var(--purple-300)}
+
+/* ── Primary button — shine sweep ── */
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-18deg);pointer-events:none}
+.btn-primary:hover::after{animation:rp-shine 750ms var(--ease-out)}
+@keyframes rp-shine{from{left:-60%}to{left:135%}}
+
+/* ── Theme-layer responsive ── */
+@media(max-width:900px){
+  .rp-chip{display:none}
+  .rp-ticker{--tgap:42px}
+  .rp-hero__ring--2{display:none}
+}
+@media(max-width:640px){
+  .rp-hero__spark{margin-top:32px}
+  .rp-hero__ring--1{inset:-14px}
+}
 
 /* ── Mobile — phones ≤ 640px ────────────────────────────────────────── */
 @media(max-width: 640px) {
@@ -633,9 +689,6 @@ header.rp-nav.is-scrolled {
   .rp-timeline__bullets       { grid-column: 1; padding-top: 6px; }
   .rp-timeline__who .role     { font-size: 16px; }
 
-  /* ── Experience head ── */
-  .rp-exp__head { margin-bottom: 20px; }
-
   /* ── Impact cards ── */
   .rp-impact__card { padding: 18px 14px 16px; }
   .rp-impact__val  { font-size: clamp(28px, 7.5vw, 40px); }
@@ -665,6 +718,17 @@ header.rp-nav.is-scrolled {
   .rp-hero__id, .rp-hero__copy { animation: none; opacity: 1; transform: none; }
   .rp-hero__namecard { transform: none !important; transition: none !important; }
   .rp-section-reveal { opacity: 1; transform: none; transition: none; }
+  .rp-hero__ring, .rp-chip, .rp-ticker__track { animation: none !important; }
+  .rp-hero__who::after { animation: none !important; }
+  .rp-progress { display: none; }
+  .rp-hero-pg2__inner .rp-display .line,
+  .rp-hero-pg2__inner .rp-hero__lede,
+  .rp-hero-pg2__inner .rp-hero__actions { opacity: 1; transform: none; }
+  .rp-hero__spark path { stroke-dashoffset: 0; }
+  .rp-hero__spark .dot { opacity: 1; }
+  .rp-hero__spark .dot--halo { opacity: .18; animation: none !important; }
+  .rp-section-reveal .rp-impact__card,
+  .rp-section-reveal .rp-cta__card { opacity: 1; animation: none !important; }
 }
 </style>
 </head>
@@ -824,14 +888,38 @@ function Nav({active='Home',onNavigate,theme,onToggleTheme,visible=true}){
 }
 
 // ── Hero ──────────────────────────────────────────────────────────────────────
+function Sparkline(){
+  return(
+    <svg className="rp-hero__spark" viewBox="0 0 440 72" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="sgl" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="var(--purple-500)" stopOpacity=".4"/>
+          <stop offset="100%" stopColor="var(--purple-200)"/>
+        </linearGradient>
+      </defs>
+      <path d="M2 64 L48 56 L90 60 L132 46 L174 50 L216 36 L258 42 L300 24 L342 30 L384 14 L434 8"
+        stroke="url(#sgl)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength="1"/>
+      <circle className="dot--halo" cx="434" cy="8" r="11" fill="var(--purple-400)"/>
+      <circle className="dot" cx="434" cy="8" r="4" fill="var(--purple-200)"/>
+    </svg>
+  );
+}
 function Hero({onPrimary,onSecondary}){
+  const pg2Ref=useReveal(0.35);
   return(
     <>
       {/* ── Page 1: avatar + name only ── */}
       <section className="rp-hero-pg1" id="home">
         <div className="rp-hero__id">
-          <div className="rp-hero__avatar">
-            <img src="rahul.jpg" alt="Rahul Patwardhan" className="rp-hero__photo"/>
+          <div className="rp-hero__avatarwrap">
+            <div className="rp-hero__ring rp-hero__ring--1" aria-hidden="true"><span className="rp-hero__sat"/></div>
+            <div className="rp-hero__ring rp-hero__ring--2" aria-hidden="true"><span className="rp-hero__sat rp-hero__sat--b"/></div>
+            <div className="rp-hero__avatar">
+              <img src="rahul.jpg" alt="Rahul Patwardhan" className="rp-hero__photo"/>
+            </div>
+            <div className="rp-chip rp-chip--1" aria-hidden="true"><Icon name="bar-chart" size={13}/><span><b>50+</b> dashboards</span></div>
+            <div className="rp-chip rp-chip--2" aria-hidden="true"><Icon name="activity" size={13}/><span><b>30%</b> latency cut</span></div>
+            <div className="rp-chip rp-chip--3" aria-hidden="true"><Icon name="trending-up" size={13}/><span><b>4.5+</b> yrs in data</span></div>
           </div>
           <div className="rp-hero__namecard">
             <p className="rp-hero__hi">Rahul</p>
@@ -844,15 +932,20 @@ function Hero({onPrimary,onSecondary}){
           <span>scroll</span>
         </div>
       </section>
-      {/* ── Page 2: tagline + lede + CTA ── */}
+      {/* ── Page 2: tagline + lede + CTA, choreographed on scroll ── */}
       <section className="rp-hero-pg2">
-        <div className="rp-hero-pg2__inner">
-          <h1 className="rp-display">Data-Driven.<br/>Product-Focused.<br/><span className="hl">Impact-Oriented.</span></h1>
+        <div className="rp-hero-pg2__inner" ref={pg2Ref}>
+          <h1 className="rp-display">
+            <span className="line">Data-Driven.</span>
+            <span className="line">Product-Focused.</span>
+            <span className="line hl">Impact-Oriented.</span>
+          </h1>
           <p className="rp-hero__lede">Lead Data Analyst at DecisionTree Analytics. I turn complex data into actionable insights — from KPI frameworks and executive dashboards to automated workflows that free teams to do their best work.</p>
           <div className="rp-hero__actions">
             <button className="btn btn-primary" data-cursor onClick={onPrimary}>View My Work <Icon name="arrow-right" size={16}/></button>
             <button className="btn btn-ghost" data-cursor onClick={onSecondary}>Let's Connect <Icon name="arrow-right" size={16}/></button>
           </div>
+          <Sparkline/>
         </div>
       </section>
     </>
@@ -875,6 +968,67 @@ function useReveal(threshold=0.1){
   return ref;
 }
 
+// ── Scroll progress — pipeline bar ────────────────────────────────────────────
+function ScrollProgress(){
+  const ref=React.useRef(null);
+  React.useEffect(()=>{
+    let raf=0;
+    const upd=()=>{
+      const h=document.documentElement;
+      const max=h.scrollHeight-h.clientHeight;
+      if(ref.current)ref.current.style.transform=`scaleX(${max>0?h.scrollTop/max:0})`;
+      raf=0;
+    };
+    const onScroll=()=>{if(!raf)raf=requestAnimationFrame(upd)};
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll);
+    upd();
+    return()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);if(raf)cancelAnimationFrame(raf)};
+  },[]);
+  return <div className="rp-progress" aria-hidden="true"><div ref={ref} className="rp-progress__bar"/></div>;
+}
+
+// ── Skills ticker ─────────────────────────────────────────────────────────────
+const TICKER=['SQL','PostgreSQL','Tableau','Power BI','Excel','Google Workspace','KPI Frameworks','Executive Dashboards','Workflow Automation','Data Storytelling'];
+function Ticker(){
+  const list=(k)=>(
+    <div key={k} className="rp-ticker__list">
+      {TICKER.map((t,i)=><span key={i} className="rp-ticker__item">{t}</span>)}
+    </div>
+  );
+  return(
+    <div className="rp-ticker" aria-hidden="true">
+      <div className="rp-ticker__track">{[list(0),list(1)]}</div>
+    </div>
+  );
+}
+
+// ── Count-up stat value ───────────────────────────────────────────────────────
+function CountVal({val}){
+  const ref=React.useRef(null);
+  React.useEffect(()=>{
+    const el=ref.current;
+    const m=val.match(/^([\d.]+)(.*)$/);
+    if(!el||!m)return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=val;return;}
+    const num=parseFloat(m[1]),suffix=m[2],dec=m[1].includes('.')?1:0;
+    const obs=new IntersectionObserver(([e])=>{
+      if(!e.isIntersecting)return;
+      obs.disconnect();
+      const t0=performance.now(),dur=1400;
+      const tick=now=>{
+        const p=Math.min(1,(now-t0)/dur),ease=1-Math.pow(1-p,3);
+        el.textContent=(num*ease).toFixed(dec)+suffix;
+        if(p<1)requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    },{threshold:.4});
+    obs.observe(el);
+    return()=>obs.disconnect();
+  },[val]);
+  return <span ref={ref} className="rp-impact__val">{val}</span>;
+}
+
 // ── Impact Created ────────────────────────────────────────────────────────────
 const IMPACTS = [
   { icon: 'trending-up', val: '4.5+',  label: 'Years in analytics' },
@@ -890,9 +1044,9 @@ function About(){
         <span className="eyebrow">Impact Created</span>
         <div className="rp-impact__grid">
           {IMPACTS.map((m,i)=>(
-            <div key={i} className="rp-impact__card">
+            <div key={i} className="rp-impact__card rp-spot" style={{'--i':i}}>
               <div className="rp-impact__icon"><Icon name={m.icon} size={16}/></div>
-              <span className="rp-impact__val">{m.val}</span>
+              <CountVal val={m.val}/>
               <span className="rp-impact__label">{m.label}</span>
             </div>
           ))}
@@ -909,71 +1063,6 @@ const EXP=[
   {when:'Dec 2021 – Apr 2024',dur:'2 yrs 5 mos',role:'Data Analyst',org:'DecisionTree Analytics',bullets:['Created 15+ Tableau dashboards with varying complexity to improve client business performance, decision-making, and discrepancy identification','Automated multiple processes in Google Workspace to easily view recurring business reports','Created ad-hoc Excel reports and dashboards including pivot tables, charts, slicers, and timelines, alongside SQL scripts for quality checks and data analysis']},
   {when:'Aug 2021 – Oct 2021',dur:'3 mos',role:'Data Analyst Intern',org:'Trainity',bullets:['Conducted EDA on 3 case studies (IMDB Ratings, Credit Analysis, Loan Predictions) using SQL and Excel, identifying patterns that guided business recommendations','Developed SOPs, playbooks, and evaluation frameworks to standardise output quality and streamline analyst ramp time']},
 ];
-const CPT=[
-  {t:.05,y:.94,kind:'role', label:'Intern · Trainity',       side:'above'},
-  {t:.18,y:.82,kind:'ship', label:'EDA case studies',        side:'below'},
-  {t:.30,y:.70,kind:'role', label:'Data Analyst · DTA',      side:'above'},
-  {t:.42,y:.57,kind:'ship', label:'15+ Tableau dashboards',  side:'below'},
-  {t:.54,y:.44,kind:'ship', label:'PostgreSQL redesign',     side:'above'},
-  {t:.64,y:.33,kind:'talk', label:'Extra Miler Award',       side:'below'},
-  {t:.74,y:.23,kind:'role', label:'Senior Analyst · DTA',    side:'above'},
-  {t:.84,y:.14,kind:'talk', label:'Value Champion Award',    side:'below'},
-  {t:.96,y:.06,kind:'role', label:'Lead Analyst · DTA',      side:'above'},
-];
-function cy(t){return 1-Math.pow(t,1.6)}
-
-function ExperienceChart(){
-  const W=1120,H=460,pL=64,pR=56,pT=56,pB=56,iW=W-pL-pR,iH=H-pT-pB;
-  const px=t=>pL+t*iW, py=y=>pT+y*iH, eT=.96;
-  const pts=Array.from({length:61},(_,i)=>{const t=(i/60)*eT;return[px(t),py(cy(t))]});
-  const path='M '+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1)+' '+pts.slice(1).map(([x,y])=>`L ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
-  const yrs=['2021','2022','2023','2024','2025','2026'];
-  const ex=px(eT),ey=py(cy(eT));
-  return(
-    <figure className="rp-chart" aria-label="Career impact chart">
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} className="rp-chart__svg">
-        <defs>
-          <linearGradient id="cgl" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="var(--purple-500)" stopOpacity=".55"/>
-            <stop offset="60%" stopColor="var(--purple-400)" stopOpacity=".95"/>
-            <stop offset="100%" stopColor="var(--purple-300)"/>
-          </linearGradient>
-          <radialGradient id="cgg" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="var(--purple-400)" stopOpacity=".55"/>
-            <stop offset="100%" stopColor="var(--purple-400)" stopOpacity="0"/>
-          </radialGradient>
-        </defs>
-        {Array.from({length:20}).map((_,c)=>Array.from({length:8}).map((_,r)=>(
-          <circle key={`${c}-${r}`} cx={pL+(iW/19)*c} cy={pT+(iH/7)*r} r="1" fill="currentColor" className="rp-chart__dot"/>
-        )))}
-        {[.25,.5,.75,1].map((g,i)=><line key={i} x1={pL} x2={W-pR} y1={pT+iH*g} y2={pT+iH*g} className="rp-chart__grid"/>)}
-        <line x1={pL} x2={pL} y1={pT} y2={H-pB} className="rp-chart__axis"/>
-        <line x1={pL} x2={W-pR} y1={H-pB} y2={H-pB} className="rp-chart__axis"/>
-        {yrs.map((y,i)=>{const x=px(i/(yrs.length-1));return(<g key={i}><line x1={x} x2={x} y1={H-pB} y2={H-pB+6} className="rp-chart__axis"/><text x={x} y={H-pB+22} className="rp-chart__ticktext" textAnchor="middle">{y}</text></g>)})}
-        <text x={pL-22} y={pT+iH/2} className="rp-chart__axislabel" textAnchor="middle" transform={`rotate(-90 ${pL-22} ${pT+iH/2})`}>Impact →</text>
-        <path d={`${path} L ${px(eT)} ${H-pB} L ${px(0)} ${H-pB} Z`} className="rp-chart__area"/>
-        <path d={path} className="rp-chart__line" stroke="url(#cgl)"/>
-        {CPT.map((p,i)=>{
-          const cx2=px(p.t),cy2=py(p.y),lY=p.side==='above'?cy2-22:cy2+30;
-          const anc=p.t>.92?'end':p.t<.08?'start':'middle';
-          const lX=anc==='end'?cx2+6:anc==='start'?cx2-6:cx2;
-          return(<g key={i} className={`rp-chart__point rp-chart__point--${p.kind}`}>
-            <circle cx={cx2} cy={cy2} r="18" className="rp-chart__halo"/>
-            <circle cx={cx2} cy={cy2} r={p.kind==='role'?6:4.5} className="rp-chart__dotmark"/>
-            <text x={lX} y={lY} textAnchor={anc} className="rp-chart__plabel">{p.label}</text>
-          </g>);
-        })}
-        <circle cx={ex} cy={ey} r="28" fill="url(#cgg)"/>
-        <circle cx={ex} cy={ey} r="6" className="rp-chart__end"/>
-      </svg>
-      <figcaption className="rp-chart__legend" aria-hidden="true">
-        <span className="rp-chart__legend-item"><span className="rp-chart__legend-swatch rp-chart__legend-swatch--role"/> Role</span>
-        <span className="rp-chart__legend-item"><span className="rp-chart__legend-swatch rp-chart__legend-swatch--ship"/> Ship</span>
-        <span className="rp-chart__legend-item"><span className="rp-chart__legend-swatch rp-chart__legend-swatch--talk"/> Talk</span>
-      </figcaption>
-    </figure>
-  );
-}
 function ExperienceTimeline(){
   return(
     <div className="rp-timeline">
@@ -1054,7 +1143,7 @@ function Contact(){
           </div>
           <div className="rp-cta__cards">
             {CONTACT_CARDS.map((c,i)=>(
-              <a key={i} className="rp-cta__card" href={c.href}
+              <a key={i} className="rp-cta__card rp-spot" href={c.href} style={{'--i':i}}
                 target={c.external?'_blank':undefined}
                 rel={c.external?'noopener noreferrer':undefined}
                 download={c.download||undefined}
@@ -1106,10 +1195,24 @@ function App(){
     window.addEventListener('scroll',onScroll,{passive:true});onScroll();
     return()=>window.removeEventListener('scroll',onScroll);
   },[]);
+  React.useEffect(()=>{
+    // Spotlight hover — track pointer position as CSS vars on .rp-spot cards
+    const onMove=e=>{
+      const el=e.target.closest&&e.target.closest('.rp-spot');
+      if(!el)return;
+      const r=el.getBoundingClientRect();
+      el.style.setProperty('--mx',(e.clientX-r.left)+'px');
+      el.style.setProperty('--my',(e.clientY-r.top)+'px');
+    };
+    document.addEventListener('pointermove',onMove,{passive:true});
+    return()=>document.removeEventListener('pointermove',onMove);
+  },[]);
   return(<>
     <Cursor/>
+    <ScrollProgress/>
     <Nav active={active} onNavigate={onNavigate} theme={theme} onToggleTheme={toggleTheme} visible={navVisible}/>
     <Hero onPrimary={()=>scrollTo('experience')} onSecondary={()=>scrollTo('contact')}/>
+    <Ticker/>
     <About/>
     <Experience/>
     <Contact/>
