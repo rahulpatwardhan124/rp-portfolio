@@ -1057,8 +1057,17 @@ function About(){
 }
 
 // ── Experience ────────────────────────────────────────────────────────────────
+function durationSince(startYear,startMonth){ // startMonth: 1-12
+  const now=new Date();
+  let months=(now.getFullYear()-startYear)*12+(now.getMonth()+1-startMonth);
+  months=Math.max(1,months+1); // inclusive of the start month
+  const yrs=Math.floor(months/12), mos=months%12;
+  if(yrs===0)return `${mos} mo${mos===1?'':'s'}`;
+  if(mos===0)return `${yrs} yr${yrs===1?'':'s'}`;
+  return `${yrs} yr${yrs===1?'':'s'} ${mos} mo${mos===1?'':'s'}`;
+}
 const EXP=[
-  {when:'Apr 2026 – Present',dur:'2 mos',role:'Lead Data Analyst',org:'DecisionTree Analytics',bullets:['Drove a 30% reduction in reporting latency by redesigning scalable PostgreSQL schemas, views, and indexed procedures','Defined and owned KPI frameworks including north-star metrics, funnel health, feature adoption, and engagement cohorts','Led migration of Tableau dashboards to Power BI, coordinating with product, engineering, and client stakeholders']},
+  {when:'Apr 2026 – Present',dur:durationSince(2026,4),role:'Lead Data Analyst',org:'DecisionTree Analytics',bullets:['Drove a 30% reduction in reporting latency by redesigning scalable PostgreSQL schemas, views, and indexed procedures','Defined and owned KPI frameworks including north-star metrics, funnel health, feature adoption, and engagement cohorts','Led migration of Tableau dashboards to Power BI, coordinating with product, engineering, and client stakeholders']},
   {when:'Apr 2024 – May 2026',dur:'2 yrs 2 mos',role:'Senior Data Analyst',org:'DecisionTree Analytics',bullets:['Built 15+ executive Tableau and Power BI dashboards used in weekly and monthly reviews, directly influencing product prioritisation, sales strategy, and resource allocation','Recovered 8–10 hours of manual effort per week by automating reporting workflows','Designed and maintained database objects including schemas, tables, views, stored procedures, functions, and indexes in PostgreSQL','Received multiple client appreciations for quick turnaround and innovative reporting and analytical solutions']},
   {when:'Dec 2021 – Apr 2024',dur:'2 yrs 5 mos',role:'Data Analyst',org:'DecisionTree Analytics',bullets:['Created 15+ Tableau dashboards with varying complexity to improve client business performance, decision-making, and discrepancy identification','Automated multiple processes in Google Workspace to easily view recurring business reports','Created ad-hoc Excel reports and dashboards including pivot tables, charts, slicers, and timelines, alongside SQL scripts for quality checks and data analysis']},
   {when:'Aug 2021 – Oct 2021',dur:'3 mos',role:'Data Analyst Intern',org:'Trainity',bullets:['Conducted EDA on 3 case studies (IMDB Ratings, Credit Analysis, Loan Predictions) using SQL and Excel, identifying patterns that guided business recommendations','Developed SOPs, playbooks, and evaluation frameworks to standardise output quality and streamline analyst ramp time']},
